@@ -1,0 +1,2864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-Mehria Computer Academy</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&family=Montserrat:wght@400;700&family=Raleway:wght@400;700&family=Oswald:wght@400;700&family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&family=Ubuntu:wght@400;700&family=Nunito:wght@400;700&family=Quicksand:wght@400;700&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Lateef:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Almarai:wght@400;700&family=Changa:wght@400;700&family=El+Messiri:wght@400;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --current-font: 'Poppins', sans-serif; }
+        body { font-family: var(--current-font); }
+        
+        /* Fonts */
+        .font-poppins { font-family: 'Poppins', sans-serif !important; }
+        .font-roboto { font-family: 'Roboto', sans-serif !important; }
+        .font-opensans { font-family: 'Open Sans', sans-serif !important; }
+        .font-lato { font-family: 'Lato', sans-serif !important; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif !important; }
+        .font-raleway { font-family: 'Raleway', sans-serif !important; }
+        .font-oswald { font-family: 'Oswald', sans-serif !important; }
+        .font-playfair { font-family: 'Playfair Display', serif !important; }
+        .font-merriweather { font-family: 'Merriweather', serif !important; }
+        .font-ubuntu { font-family: 'Ubuntu', sans-serif !important; }
+        .font-nunito { font-family: 'Nunito', sans-serif !important; }
+        .font-quicksand { font-family: 'Quicksand', sans-serif !important; }
+        .font-nastaliq { font-family: 'Noto Nastaliq Urdu', serif !important; }
+        .font-amiri { font-family: 'Amiri', serif !important; }
+        .font-scheherazade { font-family: 'Scheherazade New', serif !important; }
+        .font-lateef { font-family: 'Lateef', serif !important; }
+        .font-cairo { font-family: 'Cairo', sans-serif !important; }
+        .font-tajawal { font-family: 'Tajawal', sans-serif !important; }
+        .font-almarai { font-family: 'Almarai', sans-serif !important; }
+        .font-changa { font-family: 'Changa', sans-serif !important; }
+        .font-elmessiri { font-family: 'El Messiri', sans-serif !important; }
+        .font-reem { font-family: 'Reem Kufi', sans-serif !important; }
+        
+        .urdu-text { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; }
+        .rtl { direction: rtl; text-align: right; }
+        
+        /* Animations */
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .animate-marquee { animation: marquee var(--speed, 20s) linear infinite; }
+        .animate-pulse-custom { animation: pulse 2s infinite; }
+        .animate-blink { animation: blink 1s infinite; }
+        
+        /* Video Box */
+        .video-container {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8, #7c3aed, #f97316);
+            background-size: 400% 400%;
+            animation: videoGradient 8s ease infinite;
+        }
+        @keyframes videoGradient {
+            0% { background-position: 0% 0%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* Header Animated Gradient - 9 Color Nav-Grahan Style */
+        #mainHeader {
+            /* 9-color mix, top-to-bottom + side animation */
+            background: linear-gradient(180deg,
+                #000000,
+                #7f1d1d,
+                #b91c1c,
+                #f97316,
+                #eab308,
+                #16a34a,
+                #0f766e,
+                #1d4ed8,
+                #4f46e5
+            );
+            background-size: 400% 400%;
+            animation: headerGradient 16s ease-in-out infinite;
+        }
+        @keyframes headerGradient {
+            0%   { background-position: 50% 0%; }
+            20%  { background-position: 0% 50%; }
+            40%  { background-position: 50% 100%; }
+            60%  { background-position: 100% 50%; }
+            80%  { background-position: 50% 0%; }
+            100% { background-position: 50% 50%; }
+        }
+        
+        /* Rainbow Gradient */
+        .rainbow-bg { background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff, #5f27cd); background-size: 200%; animation: rainbow 3s linear infinite; }
+        @keyframes rainbow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        
+        /* Fixed Header Marquee (Tri-Color) */
+        .tri-color-marquee {
+            background: linear-gradient(90deg, #000000, #b91c1c, #2563eb);
+            background-size: 300% 100%;
+            animation: triColorBg 6s linear infinite;
+        }
+        .tri-color-marquee-text {
+            animation: triColorText 4s linear infinite;
+        }
+        @keyframes triColorBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes triColorText {
+            0% { color: #ffffff; }
+            33% { color: #facc15; }
+            66% { color: #a5b4fc; }
+            100% { color: #ffffff; }
+        }
+
+        /* Vertical Marquee Keyframes */
+        @keyframes marquee-up { 0% { transform: translateY(100%); } 100% { transform: translateY(-100%); } }
+        @keyframes marquee-down { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        .animate-marquee-up { animation: marquee-up 15s linear infinite; }
+        .animate-marquee-down { animation: marquee-down 15s linear infinite; }
+
+        /* Video Full Overlay Mode */
+        .video-overlay-mode {
+            position: fixed !important;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 9999;
+            background: #000;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            max-width: 100vw !important;
+        }
+        .video-overlay-mode .video-inner {
+            flex: 1 1 auto;
+            width: 100%;
+            height: auto;
+            max-height: calc(100vh - 120px);
+            padding-top: 0 !important;
+        }
+        .video-overlay-mode .video-inner iframe,
+        .video-overlay-mode .video-inner video {
+            position: relative !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .video-overlay-mode .marquee-inner {
+            flex: 0 0 auto;
+            width: 100%;
+            position: relative;
+        }
+        .video-overlay-mode #attachedMarquee {
+            /* Keep marquee visible and running */
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+        .video-overlay-mode #attachedMarquee .animate-marquee {
+            animation: marquee var(--speed, 15s) linear infinite !important;
+            -webkit-animation: marquee var(--speed, 15s) linear infinite !important;
+        }
+        
+        /* Modal */
+        .modal { backdrop-filter: blur(5px); }
+        
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Signature Canvas */
+        #signatureCanvas { touch-action: none; }
+        
+        /* Diploma Templates */
+        .diploma-template { border: 20px solid; padding: 40px; min-height: 500px; position: relative; }
+        .diploma-gold { border-color: #d4af37; background: linear-gradient(135deg, #fffef0 0%, #fff8dc 100%); }
+        .diploma-blue { border-color: #1e3a8a; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
+        .diploma-green { border-color: #166534; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); }
+        .diploma-red { border-color: #991b1b; background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); }
+        .diploma-purple { border-color: #6b21a8; background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); }
+        .diploma-urdu { border-color: #065f46; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); direction: rtl; }
+        
+        .diploma-border-ornate { border-image: linear-gradient(45deg, #d4af37, #f0e68c, #d4af37) 1; }
+        
+        /* Font Display */
+        #fontDisplay { position: fixed; bottom: 20px; left: 20px; z-index: 100; }
+
+        /* Video promo maximize */
+        .video-promo-max { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+        .video-promo-max .animate-marquee span { font-size: 1.25rem !important; }
+
+        /* Registration animated border (Nav-grahan style) */
+        .reg-border {
+            background: linear-gradient(120deg,
+                #000000,
+                #7f1d1d,
+                #b91c1c,
+                #f97316,
+                #eab308,
+                #16a34a,
+                #0f766e,
+                #1d4ed8,
+                #4f46e5
+            );
+            background-size: 300% 300%;
+            animation: regBorderGradient 14s ease-in-out infinite;
+        }
+        @keyframes regBorderGradient {
+            0%   { background-position: 0% 50%; }
+            25%  { background-position: 50% 0%; }
+            50%  { background-position: 100% 50%; }
+            75%  { background-position: 50% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Instructor photo sizes (contact + admin preview) */
+        .instructor-photo-box { overflow: hidden; }
+        .instructor-photo-sm { width: 48px; height: 48px; }
+        .instructor-photo-md { width: 64px; height: 64px; }
+        .instructor-photo-lg { width: 80px; height: 80px; }
+
+        /* Registration form make bigger & more readable */
+        #registrationForm label {
+            font-size: 0.95rem;
+        }
+        @media (min-width: 640px) {
+            #registrationForm label {
+                font-size: 1.05rem;
+            }
+        }
+        #registrationForm input[type="text"],
+        #registrationForm input[type="tel"],
+        #registrationForm select {
+            padding-top: 0.9rem;
+            padding-bottom: 0.9rem;
+            font-size: 1.05rem;
+        }
+        #registrationForm button[type="submit"] {
+            font-size: 1.25rem;
+            padding-top: 1.1rem;
+            padding-bottom: 1.1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<!-- ============ FONT DISPLAY ============ -->
+<div id="fontDisplay" class="bg-black/80 text-green-400 px-4 py-2 rounded-full text-sm font-mono">
+    🎨 Font: <span id="currentFontName">Poppins</span>
+</div>
+
+<!-- ============ PASSWORD MODAL ============ -->
+<div id="passwordModal" class="modal fixed inset-0 bg-black/70 z-[200] hidden items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl">
+        <div class="text-center mb-6">
+            <div class="text-6xl mb-3">🔐</div>
+            <h2 class="text-2xl font-bold">Admin Login</h2>
+            <p class="text-gray-500">Password enter karein</p>
+        </div>
+        <input type="password" id="adminPasswordInput" placeholder="••••" 
+            class="w-full px-4 py-3 border-2 rounded-xl text-center text-2xl tracking-widest mb-4"
+            onkeypress="if(event.key==='Enter')checkPassword()">
+        <button onclick="checkPassword()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700">
+            🔓 Login
+        </button>
+        <p id="passwordError" class="text-red-500 text-center mt-3 hidden">❌ Ghalat Password!</p>
+    </div>
+</div>
+
+<!-- ============ LIVE BROADCAST BAR ============ -->
+<div id="broadcastBar" class="hidden bg-red-600 text-white py-3 px-4 animate-pulse-custom">
+    <div class="container mx-auto flex items-center justify-center gap-3">
+        <span class="w-3 h-3 bg-white rounded-full animate-blink"></span>
+        <span class="font-bold">🔴 LIVE:</span>
+        <span id="broadcastText" class="font-bold"></span>
+    </div>
+</div>
+
+<!-- ============ LANGUAGE SWITCHER ============ -->
+<div class="bg-gray-800 text-white py-2 px-4">
+    <div class="container mx-auto flex justify-between items-center">
+        <span class="text-sm">🌐 Language:</span>
+        <div class="flex gap-2">
+            <button onclick="setLanguage('en')" id="btnEN" class="px-4 py-1 rounded-full text-sm font-bold bg-blue-600">🇬🇧 English</button>
+            <button onclick="setLanguage('ur')" id="btnUR" class="px-4 py-1 rounded-full text-sm font-bold bg-gray-600 urdu-text">🇵🇰 اردو</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============ VIEW MODE SHORTCUTS (HEADER TOP) ============ -->
+<div class="bg-gray-900 text-white text-xs py-1 px-4">
+    <div class="container mx-auto flex justify-end gap-2">
+        <button onclick="setViewMode('mobile')" class="px-2 py-1 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center gap-1">
+            <span>📱</span><span class="hidden sm:inline">Mobile</span>
+        </button>
+        <button onclick="setViewMode('tablet')" class="px-2 py-1 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center gap-1">
+            <span>📟</span><span class="hidden sm:inline">Tablet</span>
+        </button>
+        <button onclick="setViewMode('desktop')" class="px-2 py-1 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center gap-1">
+            <span>💻</span><span class="hidden sm:inline">Desktop</span>
+        </button>
+    </div>
+</div>
+
+<!-- ============ VIEWER GROUP CODE (FOR STUDENTS) ============ -->
+<div class="bg-yellow-50 border-b border-yellow-200 text-xs sm:text-sm">
+    <div class="container mx-auto px-4 py-1 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span class="font-semibold text-yellow-700 flex items-center gap-1">
+            🎯 <span>Viewer Group Code</span>
+        </span>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+            <input id="viewerGroupInput" type="text" placeholder="ALL (default) or e.g. G1, 1001" class="flex-1 sm:w-48 px-2 py-1 border border-yellow-300 rounded text-xs" />
+            <button onclick="saveViewerGroup()" class="px-3 py-1 bg-yellow-500 hover:bg-yellow-600 text-white rounded font-bold">Save</button>
+        </div>
+        <span id="viewerGroupStatus" class="text-[10px] sm:text-xs text-yellow-700">All broadcasts visible</span>
+    </div>
+</div>
+
+<!-- ============ ANNOUNCEMENT BAR (TOP) ============ -->
+<div id="announcementHeaderBar" class="hidden bg-orange-500 text-white py-6 px-4 shadow-md">
+    <div class="container mx-auto flex items-center justify-between gap-2 text-lg sm:text-2xl md:text-3xl">
+        <span class="font-bold">📢 Announcement</span>
+        <span id="announcementHeaderText" class="flex-1 text-center whitespace-normal leading-snug"></span>
+    </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="mainHeader" class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-6">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="text-6xl">💻</div>
+                <div class="text-center md:text-left">
+                    <h1 id="academyName" class="text-3xl md:text-4xl font-bold">AL-Mehria Computer Academy</h1>
+                    <p id="academyTagline" class="text-blue-200 text-lg">Learn Technology, Build Future</p>
+                </div>
+            </div>
+            <div class="text-center md:text-right bg-white/10 p-4 rounded-xl">
+                <p id="instructorName" class="text-xl font-semibold">👨‍🏫 Instructor: Kashif Ismail</p>
+                <p id="phoneNumber" class="text-2xl font-bold">📞 03027822058</p>
+                <p id="addressText" class="text-blue-200">📍 Makhdoompur Pahoran</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ============ FIXED HEADER MARQUEE (ALWAYS ON) ============ -->
+<div id="topPromoBar" class="tri-color-marquee text-white py-4 overflow-hidden">
+    <div id="topPromoInner" class="animate-marquee whitespace-nowrap inline-block" style="--speed: 18s;">
+        <span class="mx-8 font-bold tri-color-marquee-text text-base sm:text-lg md:text-xl" id="topPromoText1">🎓 AL-Mehria Computer Academy | المہریہ کمپیوٹر اکیڈمی مخدوم پور پہوڑاں | 📞 03027822058</span>
+        <span class="mx-8 font-bold tri-color-marquee-text text-base sm:text-lg md:text-xl" id="topPromoText2">🎓 Admissions Open | داخلے جاری ہیں | MS Office • Web Development • Graphic Design</span>
+    </div>
+</div>
+
+<!-- ============ MARQUEE STRIPS (Before Video) ============ -->
+<div id="marqueeContainer1"></div>
+
+<!-- ============ VIDEO BOX AREA (Combined for Custom Fullscreen) ============ -->
+<div id="videoSection" class="bg-gray-900 transition-all duration-300">
+    <div class="container mx-auto px-4 py-2">
+        
+        <!-- ============ ANNOUNCEMENT BAR (ABOVE VIDEO) ============ -->
+        <div id="announcementVideoBar" class="hidden bg-orange-500 text-white py-6 px-4 shadow-md mb-4 rounded-2xl">
+            <div class="flex items-center justify-between gap-2 text-lg sm:text-2xl md:text-3xl">
+                <span class="font-bold">📢 Announcement</span>
+                <span id="announcementVideoText" class="flex-1 text-center whitespace-normal leading-snug"></span>
+            </div>
+        </div>
+
+        <!-- Main Container that will become fullscreen -->
+        <div id="videoMainContainer" class="video-container rounded-2xl shadow-2xl max-w-5xl mx-auto relative group overflow-hidden">
+            
+            <!-- Custom Maximize Button (Top-Right) -->
+            <button onclick="toggleCustomVideoFullscreen()" class="absolute top-2 right-2 z-50 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-all">
+                <span id="videoMaxIcon">⤢</span>
+            </button>
+            
+            <!-- Video Player Area (No padding, direct) -->
+            <div class="video-inner relative pt-[56.25%] bg-black overflow-hidden">
+                <!-- Remote/online video -->
+                <iframe id="videoFrame" class="absolute inset-0 w-full h-full" 
+                    src="https://www.youtube.com/embed/ScMzIvxBSi4" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen></iframe>
+                <!-- Local / gallery video -->
+                <video id="videoPlayer" class="absolute inset-0 w-full h-full hidden" controls></video>
+            </div>
+
+            <!-- Marquee IMMEDIATELY after video (NO GAP, touching) -->
+            <div id="attachedMarquee" class="rainbow-bg text-white py-4 overflow-hidden marquee-inner">
+                <div class="animate-marquee whitespace-nowrap inline-block" style="--speed: 15s;">
+                    <span id="videoPromoText" class="mx-8 text-xl font-bold">🎓 AL-Mehria Computer Academy - Best Computer Training in Makhdoompur! | المہریہ کمپیوٹر اکیڈمی - بہترین کمپیوٹر ٹریننگ! 🎓</span>
+                    <span class="mx-8 text-xl font-bold">🎓 AL-Mehria Computer Academy - Best Computer Training in Makhdoompur! | المہریہ کمپیوٹر اکیڈمی - بہترین کمپیوٹر ٹریننگ! 🎓</span>
+                </div>
+            </div>
+
+            <!-- Caption/Title BELOW Marquee -->
+            <div class="bg-gradient-to-r from-purple-900 to-indigo-900 py-3 px-4 text-center">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="w-3 h-3 bg-red-500 rounded-full animate-blink"></span>
+                    <span class="text-white font-bold text-xl">📺 Promotional Video</span>
+                </div>
+                <p id="videoCaption" class="text-purple-200 text-sm mt-1">
+                    🎓 AL-Mehria Computer Academy - Best Computer Training!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MORE MARQUEE STRIPS ============ -->
+<div id="marqueeContainer2"></div>
+
+<!-- ============ REGISTRATION FORM (Card Style) ============ -->
+<section class="py-8 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
+    <div class="container mx-auto px-4">
+        <div class="max-w-3xl mx-auto">
+            
+            <!-- Collapsed Card -->
+            <div id="regCardClosed" onclick="openRegForm()" class="bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 rounded-3xl p-8 cursor-pointer hover:scale-105 transition-all shadow-2xl">
+                <div class="text-center">
+                    <div class="text-7xl mb-4 animate-bounce">📝</div>
+                    <h2 class="text-3xl font-bold text-white mb-2">CLICK TO REGISTER</h2>
+                    <p class="text-2xl font-bold text-white urdu-text">رجسٹریشن کے لیے کلک کریں</p>
+                    <div class="mt-4 bg-white/20 rounded-full py-2 px-6 inline-block">
+                        <span class="text-white text-xl">👆 Tap Here</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expanded Form -->
+            <div id="regCardOpen" class="hidden">
+                <button onclick="closeRegForm()" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold mb-4 hover:bg-red-600">
+                    ✕ Close Form | فارم بند کریں
+                </button>
+                
+                <!-- Decorative academy border around full registration box with circulating text -->
+                <div class="relative rounded-3xl p-6 reg-border mb-4 overflow-hidden">
+                    
+                    <!-- Top Moving Text -->
+                    <div class="absolute top-0 left-0 right-0 h-6 bg-black text-yellow-300 flex items-center overflow-hidden z-20">
+                         <div class="animate-marquee whitespace-nowrap font-bold text-xs" style="--speed: 15s;">
+                            <span class="mx-4">AL-Mehria Computer Academy • Makhdoompur Pahoran • Instructor: Kashif Ismail • 03027822058</span>
+                            <span class="mx-4">AL-Mehria Computer Academy • Makhdoompur Pahoran • Instructor: Kashif Ismail • 03027822058</span>
+                         </div>
+                    </div>
+
+                    <!-- Bottom Moving Text -->
+                    <div class="absolute bottom-0 left-0 right-0 h-6 bg-black text-yellow-300 flex items-center overflow-hidden z-20">
+                         <div class="animate-marquee whitespace-nowrap font-bold text-xs" style="--speed: 15s; animation-direction: reverse;">
+                            <span class="mx-4">AL-Mehria Computer Academy • Makhdoompur Pahoran • Instructor: Kashif Ismail • 03027822058</span>
+                            <span class="mx-4">AL-Mehria Computer Academy • Makhdoompur Pahoran • Instructor: Kashif Ismail • 03027822058</span>
+                         </div>
+                    </div>
+
+                    <!-- Left Moving Text (Vertical Up) -->
+                    <div class="absolute top-0 left-0 bottom-0 w-6 bg-black text-yellow-300 flex justify-center overflow-hidden z-20">
+                        <div class="animate-marquee-up whitespace-nowrap font-bold text-xs" style="writing-mode: vertical-lr; text-orientation: mixed;">
+                            <span class="my-4">AL-Mehria Computer Academy • Makhdoompur Pahoran • Instructor: Kashif Ismail • 03027822058</span>
+                            <span class="my-4">AL-Mehria Computer Academy • Makhdoompur Pahoran • Instructor: Kashif Ismail • 03027822058</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Moving Text (Vertical Down) -->
+                    <div class="absolute top-0 right-0 bottom-0 w-6 bg-black text-yellow-300 flex justify-center overflow-hidden z-20">
+                        <div class="animate-marquee-down whitespace-nowrap font-bold text-xs" style="writing-mode: vertical-lr; text-orientation: mixed;">
+                            <span class="my-4">AL-Mehria Computer Academy • Makhdoompur Pahoran • Instructor: Kashif Ismail • 03027822058</span>
+                            <span class="my-4">AL-Mehria Computer Academy • Makhdoompur Pahoran • Instructor: Kashif Ismail • 03027822058</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-2xl overflow-hidden relative z-10 m-2">
+                    <!-- Form Header -->
+                    <div class="bg-gradient-to-r from-blue-800 to-purple-800 py-6 px-6 text-white text-center">
+                        <div class="text-5xl mb-2">🎓💻</div>
+                        <h3 class="text-2xl font-bold">AL-Mehria Computer Academy</h3>
+                        <p class="urdu-text text-xl text-blue-200">المہریہ کمپیوٹر اکیڈمی</p>
+                        <p class="text-blue-200 mt-2">📍 Makhdoompur Pahoran</p>
+                        <p class="text-lg mt-2">👨‍🏫 Instructor: Kashif Ismail 😊</p>
+                        <p class="text-2xl font-bold mt-2">📞 03027822058</p>
+                    </div>
+
+                    <!-- Form Body -->
+                    <form id="registrationForm" class="p-6 space-y-4">
+                        
+                        <!-- Photo Uploads -->
+                        <div class="bg-blue-50 p-4 rounded-xl border-2 border-blue-200">
+                            <h4 class="text-lg font-bold text-blue-800 mb-3 text-center">📸 Photos Upload</h4>
+                            <div class="grid grid-cols-3 md:grid-cols-6 gap-2">
+                                <!-- Student Photo -->
+                                <div class="text-center">
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">Student</label>
+                                    <div onclick="document.getElementById('photoStudent').click()" class="w-16 h-16 mx-auto bg-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-300 overflow-hidden border-2 border-dashed border-gray-400">
+                                        <img id="previewStudent" class="hidden w-full h-full object-cover">
+                                        <span id="iconStudent" class="text-2xl">👤</span>
+                                    </div>
+                                    <input type="file" id="photoStudent" accept="image/*" capture="user" onchange="previewImg(this,'previewStudent','iconStudent')" class="hidden">
+                                </div>
+                                <!-- ID Front -->
+                                <div class="text-center">
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">ID Front</label>
+                                    <div onclick="document.getElementById('photoIdFront').click()" class="w-16 h-16 mx-auto bg-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-300 overflow-hidden border-2 border-dashed border-gray-400">
+                                        <img id="previewIdFront" class="hidden w-full h-full object-cover">
+                                        <span id="iconIdFront" class="text-2xl">🪪</span>
+                                    </div>
+                                    <input type="file" id="photoIdFront" accept="image/*" capture="environment" onchange="previewImg(this,'previewIdFront','iconIdFront')" class="hidden">
+                                </div>
+                                <!-- ID Back -->
+                                <div class="text-center">
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">ID Back</label>
+                                    <div onclick="document.getElementById('photoIdBack').click()" class="w-16 h-16 mx-auto bg-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-300 overflow-hidden border-2 border-dashed border-gray-400">
+                                        <img id="previewIdBack" class="hidden w-full h-full object-cover">
+                                        <span id="iconIdBack" class="text-2xl">🪪</span>
+                                    </div>
+                                    <input type="file" id="photoIdBack" accept="image/*" capture="environment" onchange="previewImg(this,'previewIdBack','iconIdBack')" class="hidden">
+                                </div>
+                                <!-- Father ID Front -->
+                                <div class="text-center">
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">Father Front</label>
+                                    <div onclick="document.getElementById('photoFatherFront').click()" class="w-16 h-16 mx-auto bg-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-300 overflow-hidden border-2 border-dashed border-gray-400">
+                                        <img id="previewFatherFront" class="hidden w-full h-full object-cover">
+                                        <span id="iconFatherFront" class="text-2xl">👨</span>
+                                    </div>
+                                    <input type="file" id="photoFatherFront" accept="image/*" capture="environment" onchange="previewImg(this,'previewFatherFront','iconFatherFront')" class="hidden">
+                                </div>
+                                <!-- Father ID Back -->
+                                <div class="text-center">
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">Father Back</label>
+                                    <div onclick="document.getElementById('photoFatherBack').click()" class="w-16 h-16 mx-auto bg-gray-200 rounded-lg flex items-center justify-center cursor-pointer hover:bg-gray-300 overflow-hidden border-2 border-dashed border-gray-400">
+                                        <img id="previewFatherBack" class="hidden w-full h-full object-cover">
+                                        <span id="iconFatherBack" class="text-2xl">👨</span>
+                                    </div>
+                                    <input type="file" id="photoFatherBack" accept="image/*" capture="environment" onchange="previewImg(this,'previewFatherBack','iconFatherBack')" class="hidden">
+                                </div>
+                                <!-- Signature -->
+                                <div class="text-center">
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">Signature</label>
+                                    <canvas id="signatureCanvas" width="64" height="64" class="w-16 h-16 mx-auto bg-white rounded-lg border-2 border-dashed border-gray-400 cursor-crosshair"></canvas>
+                                    <button type="button" onclick="clearSignature()" class="text-xs text-red-500 mt-1">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Student Name -->
+                        <div>
+                            <label id="lblName" class="block font-bold text-gray-700 mb-1">👤 Student Name <span class="text-red-500">*</span></label>
+                            <div class="flex gap-2">
+                                <input type="text" id="regName" required placeholder="Enter name..." class="flex-1 px-4 py-3 border-2 rounded-xl">
+                                <button type="button" onclick="startVoice('regName','en-US')" class="bg-blue-500 text-white px-3 rounded-xl">🎤</button>
+                            </div>
+                        </div>
+
+                        <!-- Father Name -->
+                        <div>
+                            <label id="lblFather" class="block font-bold text-gray-700 mb-1">👨 Father's Name <span class="text-red-500">*</span></label>
+                            <div class="flex gap-2">
+                                <input type="text" id="regFather" required placeholder="Enter father's name..." class="flex-1 px-4 py-3 border-2 rounded-xl">
+                                <button type="button" onclick="startVoice('regFather','en-US')" class="bg-blue-500 text-white px-3 rounded-xl">🎤</button>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">📱 Contact Number <span class="text-red-500">*</span></label>
+                            <input type="tel" id="regPhone" required placeholder="03001234567" class="w-full px-4 py-3 border-2 rounded-xl text-center text-xl">
+                        </div>
+
+                        <!-- Father / WhatsApp Number -->
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">📱 Father / WhatsApp Number</label>
+                            <input type="tel" id="regFatherPhone" placeholder="03001234567" class="w-full px-4 py-3 border-2 rounded-xl text-center text-xl">
+                        </div>
+
+                        <!-- Course -->
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">📚 Select Course <span class="text-red-500">*</span></label>
+                            <select id="regCourse" required class="w-full px-4 py-3 border-2 rounded-xl">
+                                <option value="">-- Select Course --</option>
+                                <option value="MS Office">📊 MS Office</option>
+                                <option value="Web Development">🌐 Web Development</option>
+                                <option value="Graphic Design">🎨 Graphic Design</option>
+                                <option value="Python Programming">🐍 Python</option>
+                                <option value="Computer Hardware">🔧 Hardware</option>
+                                <option value="All Courses">⭐ All Courses</option>
+                            </select>
+                        </div>
+
+                        <!-- Address -->
+                        <div>
+                            <label id="lblAddress" class="block font-bold text-gray-700 mb-1">🏠 Address</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="regAddress" placeholder="Enter address..." class="flex-1 px-4 py-3 border-2 rounded-xl">
+                                <button type="button" onclick="startVoice('regAddress','en-US')" class="bg-blue-500 text-white px-3 rounded-xl">🎤</button>
+                            </div>
+                        </div>
+
+                        <!-- Education -->
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">🎓 Education</label>
+                            <select id="regEducation" class="w-full px-4 py-3 border-2 rounded-xl">
+                                <option value="Matric">Matric</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Graduation">Graduation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="bg-green-50 p-4 rounded-xl border-2 border-green-200">
+                            <h4 class="text-lg font-bold text-green-800 mb-3 text-center">💰 Payment Method</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payment" value="JazzCash" class="hidden peer" required>
+                                    <div class="peer-checked:ring-4 peer-checked:ring-red-500 bg-white p-3 rounded-xl border-2 text-center hover:bg-red-50">
+                                        <div class="text-3xl">📱</div>
+                                        <p class="font-bold text-red-600 text-sm">JazzCash</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payment" value="Easypaisa" class="hidden peer">
+                                    <div class="peer-checked:ring-4 peer-checked:ring-green-500 bg-white p-3 rounded-xl border-2 text-center hover:bg-green-50">
+                                        <div class="text-3xl">💚</div>
+                                        <p class="font-bold text-green-600 text-sm">Easypaisa</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payment" value="Bank" class="hidden peer">
+                                    <div class="peer-checked:ring-4 peer-checked:ring-blue-500 bg-white p-3 rounded-xl border-2 text-center hover:bg-blue-50">
+                                        <div class="text-3xl">🏦</div>
+                                        <p class="font-bold text-blue-600 text-sm">Bank</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payment" value="Cash" class="hidden peer">
+                                    <div class="peer-checked:ring-4 peer-checked:ring-yellow-500 bg-white p-3 rounded-xl border-2 text-center hover:bg-yellow-50">
+                                        <div class="text-3xl">💵</div>
+                                        <p class="font-bold text-yellow-600 text-sm">Cash</p>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="mt-3 p-3 bg-white rounded-xl text-sm">
+                                <p class="font-bold text-center mb-2">Account Numbers:</p>
+                                <div class="flex flex-wrap justify-center gap-4">
+                                    <span class="bg-red-100 px-3 py-1 rounded-full">📱 JazzCash (<span id="jazzName">Kashif Ismail</span>): <span id="jazzNum">03027822058</span></span>
+                                    <span class="bg-green-100 px-3 py-1 rounded-full">💚 Easypaisa (<span id="easyName">Kashif Ismail</span>): <span id="easyNum">03027822058</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-4 rounded-xl font-bold text-xl hover:from-green-600 hover:to-green-700">
+                            ✅ Submit Registration
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FEATURE CARDS UNDER REGISTRATION ============ -->
+<section class="py-6 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <!-- Same width as registration form -->
+        <div class="max-w-2xl mx-auto space-y-4">
+            <!-- Card 1: Modern Lab -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                     alt="Computer Lab" 
+                     class="w-full h-40 sm:h-52 md:h-56 object-cover">
+                <div class="p-4 sm:p-5">
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-2 text-center">Modern Computer Lab</h3>
+                    <div class="w-full bg-blue-50 rounded-full overflow-hidden border border-blue-100">
+                        <div class="animate-marquee whitespace-nowrap inline-block text-sm sm:text-base py-3 px-4" style="--speed: 22s;">
+                            <span class="mx-3 font-semibold text-blue-700">LED Monitors • Fast PCs • Internet • Projector Classes</span>
+                            <span class="mx-3 font-semibold text-blue-700 urdu-text">ایل ای ڈی مانیٹر • تیز رفتار پی سی • انٹرنیٹ • پروجیکٹر کلاسز</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2: Expert Instructor -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <img src="https://images.pexels.com/photos/5212335/pexels-photo-5212335.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                     alt="Instructor" 
+                     class="w-full h-40 sm:h-52 md:h-56 object-cover">
+                <div class="p-4 sm:p-5">
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-2 text-center">Expert Instructor</h3>
+                    <div class="w-full bg-green-50 rounded-full overflow-hidden border border-green-100">
+                        <div class="animate-marquee whitespace-nowrap inline-block text-sm sm:text-base py-3 px-4" style="--speed: 22s;">
+                            <span class="mx-3 font-semibold text-green-700">Individual Attention • Practical Training • Daily Practice</span>
+                            <span class="mx-3 font-semibold text-green-700 urdu-text">انفرادی توجہ • عملی ٹریننگ • روزانہ پریکٹس</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3: Bright Future -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <img src="https://images.pexels.com/photos/4144096/pexels-photo-4144096.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                     alt="Future" 
+                     class="w-full h-40 sm:h-52 md:h-56 object-cover">
+                <div class="p-4 sm:p-5">
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-2 text-center">Bright Future</h3>
+                    <div class="w-full bg-purple-50 rounded-full overflow-hidden border border-purple-100">
+                        <div class="animate-marquee whitespace-nowrap inline-block text-sm sm:text-base py-3 px-4" style="--speed: 22s;">
+                            <span class="mx-3 font-semibold text-purple-700">Office Jobs • Freelancing • Online Earning • Skills</span>
+                            <span class="mx-3 font-semibold text-purple-700 urdu-text">آفس جابز • فری لانسنگ • آن لائن ارننگ • ہنر مند مستقبل</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ REGISTRATION SUCCESS MODAL ============ -->
+<div id="regSuccessModal" class="modal fixed inset-0 bg-black/80 z-[150] hidden items-center justify-center p-4 overflow-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full mx-auto my-8 shadow-2xl">
+        <div class="bg-gradient-to-r from-green-500 to-green-600 py-6 px-6 text-center rounded-t-3xl">
+            <div class="text-6xl mb-2">✅</div>
+            <h3 class="text-2xl font-bold text-white">Registration Successful!</h3>
+        </div>
+        <div id="regSlipContent" class="p-6 bg-gray-50">
+            <!-- Slip content generated here -->
+        </div>
+        <div class="p-6 space-y-3">
+            <div class="grid grid-cols-3 gap-3">
+                <button onclick="shareWhatsApp()" class="bg-green-500 text-white py-3 rounded-xl font-bold">📱 WhatsApp</button>
+                <button onclick="shareEmail()" class="bg-blue-500 text-white py-3 rounded-xl font-bold">📧 Email</button>
+                <button onclick="downloadSlip()" class="bg-purple-500 text-white py-3 rounded-xl font-bold">🖼️ Download</button>
+            </div>
+            <button onclick="copyRegText()" class="w-full bg-gray-200 py-3 rounded-xl font-bold">📋 Copy Text</button>
+            <button onclick="closeRegModal()" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold">✕ Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main id="mainContent" class="py-8">
+    <div class="container mx-auto px-4">
+        
+        <!-- Courses -->
+        <section class="mb-12">
+            <h2 id="coursesTitle" class="text-3xl font-bold text-center text-gray-800 mb-8">📚 Our Courses</h2>
+            <div class="max-w-2xl mx-auto space-y-4" id="coursesList">
+                <!-- MS Office -->
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden border-t-4 border-blue-600">
+                    <img src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=800" alt="MS Office" class="w-full h-40 sm:h-56 md:h-64 object-cover" loading="lazy">
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-2xl sm:text-3xl font-bold text-blue-800 mb-1 text-center">MS Office</h3>
+                        <p class="text-gray-600 text-center mb-3">Word, Excel, PowerPoint</p>
+                        <div class="w-full bg-blue-50 rounded-full overflow-hidden border border-blue-100">
+                            <div class="animate-marquee whitespace-nowrap inline-block text-sm sm:text-base py-3 px-4" style="--speed: 20s;">
+                                <span class="mx-4 font-semibold text-blue-700">MS Word • MS Excel • MS PowerPoint • Inpage</span>
+                                <span class="mx-4 font-semibold text-blue-700 urdu-text">ایم ایس ورڈ • ایم ایس ایکسل • ایم ایس پاورپوائنٹ • انپیج</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Web Development -->
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden border-t-4 border-green-600">
+                    <img src="https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Web Development" class="w-full h-40 sm:h-56 md:h-64 object-cover" loading="lazy">
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-2xl sm:text-3xl font-bold text-green-800 mb-1 text-center">Web Development</h3>
+                        <p class="text-gray-600 text-center mb-3">HTML, CSS, JavaScript</p>
+                        <div class="w-full bg-green-50 rounded-full overflow-hidden border border-green-100">
+                            <div class="animate-marquee whitespace-nowrap inline-block text-sm sm:text-base py-3 px-4" style="--speed: 20s;">
+                                <span class="mx-4 font-semibold text-green-700">HTML • CSS • JavaScript • Responsive Design</span>
+                                <span class="mx-4 font-semibold text-green-700 urdu-text">ایچ ٹی ایم ایل • سی ایس ایس • جاوا اسکرپٹ • ریسپانسیو ویب سائٹ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Graphic Design -->
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden border-t-4 border-purple-600">
+                    <img src="https://images.pexels.com/photos/4348403/pexels-photo-4348403.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Graphic Design" class="w-full h-40 sm:h-56 md:h-64 object-cover" loading="lazy">
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-2xl sm:text-3xl font-bold text-purple-800 mb-1 text-center">Graphic Design</h3>
+                        <p class="text-gray-600 text-center mb-3">Photoshop, Illustrator</p>
+                        <div class="w-full bg-purple-50 rounded-full overflow-hidden border border-purple-100">
+                            <div class="animate-marquee whitespace-nowrap inline-block text-sm sm:text-base py-3 px-4" style="--speed: 20s;">
+                                <span class="mx-4 font-semibold text-purple-700">Photoshop • Illustrator • Logo Design • Social Media Posts</span>
+                                <span class="mx-4 font-semibold text-purple-700 urdu-text">فوٹوشاپ • السٹریٹر • لوگو ڈیزائن • سوشل میڈیا پوسٹس</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="bg-gradient-to-r from-blue-900 via-indigo-700 to-blue-600 text-white rounded-3xl p-8 text-center shadow-2xl">
+            <h2 class="text-3xl font-bold mb-6 drop-shadow">📞 Contact Us</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white/10 p-4 rounded-2xl shadow-lg border border-white/20">
+                    <p class="text-4xl mb-2">📍</p>
+                    <p class="font-bold">Makhdoompur Pahoran</p>
+                </div>
+                <div class="relative bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 p-4 rounded-2xl shadow-[0_10px_25px_rgba(15,23,42,0.7)] border border-white/40 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-black/40 opacity-80 pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <p class="text-4xl mb-2">📞</p>
+                        <p class="font-bold text-2xl">03027822058</p>
+                        <!-- Small photo upload under name/number (Instructor Photo) -->
+                        <div class="mt-3 flex flex-col items-center gap-1">
+                            <div onclick="document.getElementById('contactPhotoInput').click()" id="contactPhotoBox" class="instructor-photo-box instructor-photo-md rounded-full bg-gradient-to-br from-yellow-200 via-white to-blue-200 flex items-center justify-center overflow-hidden border-2 border-white cursor-pointer shadow-lg transition-all duration-200">
+                                <img id="contactPhotoPreview" class="hidden w-full h-full object-cover" alt="Instructor Photo">
+                                <span id="contactPhotoIcon" class="text-2xl text-gray-400">👤</span>
+                            </div>
+                            <input type="file" id="contactPhotoInput" accept="image/*" class="hidden" onchange="previewContactPhoto(this)">
+                            <p class="text-[10px] text-white/80">Tap to set your photo</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/10 p-4 rounded-2xl shadow-lg border border-white/20">
+                    <p class="text-4xl mb-2">👨‍🏫</p>
+                    <p class="font-bold">Kashif Ismail</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-gray-900 text-white py-8 text-center">
+    <div class="text-4xl mb-3">💻</div>
+    <p class="text-xl font-bold">AL-Mehria Computer Academy</p>
+    <p class="text-gray-400 urdu-text">المہریہ کمپیوٹر اکیڈمی مخدوم پور پہوڑاں</p>
+    <p class="text-gray-500 mt-4">© 2024 All Rights Reserved</p>
+</footer>
+
+<!-- ============ ADMIN BUTTON ============ -->
+<button onclick="showPasswordModal()" class="fixed bottom-6 right-6 z-50 bg-blue-800 text-white p-4 rounded-full shadow-2xl hover:bg-blue-900">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+</button>
+
+<!-- ============ WHATSAPP BUTTON ============ -->
+<a href="https://wa.me/923027822058" target="_blank" class="fixed bottom-6 left-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600">
+    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ============ VOICE INDICATOR ============ -->
+<div id="voiceIndicator" class="hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black/90 text-white px-12 py-10 rounded-3xl z-[100] text-center">
+    <div class="text-7xl mb-4 animate-pulse">🎤</div>
+    <p class="text-2xl font-bold" id="voiceLangText">Listening...</p>
+</div>
+
+<!-- ============ ADMIN PANEL ============ -->
+<div id="adminPanel" class="fixed inset-0 bg-gray-900/95 z-[100] hidden flex items-stretch">
+    <div class="container mx-auto px-4 py-8 max-h-screen overflow-y-auto">
+        
+        <!-- Admin Header -->
+        <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-white">⚙️ Admin Control Panel</h1>
+                <p class="text-gray-400">Password: 7890 | All features here</p>
+            </div>
+            <button onclick="closeAdminPanel()" class="bg-red-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-red-600">✕ Close</button>
+        </div>
+
+        <!-- ============ ACADEMY DASHBOARD ============ -->
+        <div class="bg-white rounded-2xl shadow-2xl mb-6 border-4 border-purple-500 overflow-hidden">
+            <div class="bg-gradient-to-r from-purple-700 to-indigo-700 text-white p-4">
+                <div class="flex justify-between items-center flex-wrap gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold">🎓 Academy Dashboard</h2>
+                        <p class="text-purple-200 text-sm">Students, Diplomas, ID Cards - Sab Yahan!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <!-- Quick Actions -->
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div onclick="openDiplomaGenerator()" class="bg-gradient-to-br from-yellow-400 to-orange-500 p-6 rounded-2xl text-white cursor-pointer hover:scale-105 transition-all shadow-lg">
+                        <div class="text-5xl mb-3">🏆</div>
+                        <h3 class="text-xl font-bold">Diploma Generator</h3>
+                        <p class="text-sm opacity-80">10+ Templates, Auto-fill, Download JPG</p>
+                    </div>
+                    <div onclick="openIdCardGenerator()" class="bg-gradient-to-br from-blue-400 to-blue-600 p-6 rounded-2xl text-white cursor-pointer hover:scale-105 transition-all shadow-lg">
+                        <div class="text-5xl mb-3">🪪</div>
+                        <h3 class="text-xl font-bold">ID Card Maker</h3>
+                        <p class="text-sm opacity-80">Professional Student Cards</p>
+                    </div>
+                    <div onclick="openFeeManager()" class="bg-gradient-to-br from-green-400 to-green-600 p-6 rounded-2xl text-white cursor-pointer hover:scale-105 transition-all shadow-lg">
+                        <div class="text-5xl mb-3">💰</div>
+                        <h3 class="text-xl font-bold">Fee Manager</h3>
+                        <p class="text-sm opacity-80">Track Payments</p>
+                    </div>
+                </div>
+
+                <!-- Student Database -->
+                <div class="bg-gray-50 rounded-xl p-4 border-2 border-gray-200">
+                    <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                        <h3 class="text-xl font-bold text-gray-800">👥 Student Database</h3>
+                        <div class="flex gap-2">
+                            <input type="text" id="studentSearch" placeholder="🔍 Search..." class="px-3 py-2 border rounded-lg" onkeyup="filterStudents()">
+                            <button onclick="exportStudents()" class="bg-green-500 text-white px-4 py-2 rounded-lg font-bold">📤 Export</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto max-h-64 overflow-y-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-200 sticky top-0">
+                                <tr>
+                                    <th class="p-3">Student</th>
+                                    <th class="p-3">Course</th>
+                                    <th class="p-3">Status</th>
+                                    <th class="p-3">Fee</th>
+                                    <th class="p-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                                <tr><td colspan="5" class="p-8 text-center text-gray-500">No students yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Layout for Other Controls -->
+        <div class="grid lg:grid-cols-2 gap-6">
+
+            <!-- Promotion Settings -->
+            <div class="bg-white rounded-xl p-6 shadow-lg border-4 border-yellow-500">
+                <h2 class="text-xl font-bold text-gray-800 mb-2">📢 Promotion Settings</h2>
+                <p class="text-xs text-gray-500 mb-3">Top tri-color bar aur video ke neeche wali promo patti yahan se control karein.</p>
+                <div class="space-y-4 text-sm">
+                    <!-- Top Header Marquee Settings -->
+                    <div class="border border-yellow-200 rounded-lg p-3 bg-yellow-50">
+                        <h3 class="font-bold text-yellow-800 mb-2">🔝 Top Header Marquee</h3>
+                        <label class="block text-[11px] font-bold text-gray-600 mb-1">Line 1 Text</label>
+                        <div class="flex gap-2 mb-2">
+                            <input id="topPromoText1Input" type="text" class="flex-1 px-2 py-1 border rounded" placeholder="Line 1...">
+                            <button onclick="startVoice('topPromoText1Input','en-US')" class="bg-blue-500 text-white text-xs px-2 rounded">🎤</button>
+                            <button onclick="startVoice('topPromoText1Input','ur-PK')" class="bg-green-500 text-white text-xs px-2 rounded">🎤</button>
+                        </div>
+                        <label class="block text-[11px] font-bold text-gray-600 mb-1">Line 2 Text</label>
+                        <div class="flex gap-2 mb-2">
+                            <input id="topPromoText2Input" type="text" class="flex-1 px-2 py-1 border rounded" placeholder="Line 2...">
+                            <button onclick="startVoice('topPromoText2Input','en-US')" class="bg-blue-500 text-white text-xs px-2 rounded">🎤</button>
+                            <button onclick="startVoice('topPromoText2Input','ur-PK')" class="bg-green-500 text-white text-xs px-2 rounded">🎤</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 mb-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">Direction</label>
+                                <select id="topPromoDir" class="w-full px-2 py-1 border rounded text-xs">
+                                    <option value="left">← Left</option>
+                                    <option value="right">→ Right</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">Speed</label>
+                                <select id="topPromoSpeed" class="w-full px-2 py-1 border rounded text-xs">
+                                    <option value="22">Slow</option>
+                                    <option value="18" selected>Normal</option>
+                                    <option value="12">Fast</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end gap-1">
+                                <input id="topPromoEnabled" type="checkbox" class="w-4 h-4">
+                                <label for="topPromoEnabled" class="text-[11px] font-bold text-gray-600">Enabled</label>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mb-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">Start Time (HH:MM)</label>
+                                <input id="topPromoStart" type="time" class="w-full px-2 py-1 border rounded text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">End Time (HH:MM)</label>
+                                <input id="topPromoEnd" type="time" class="w-full px-2 py-1 border rounded text-xs">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Promo Marquee Settings -->
+                    <div class="border border-blue-200 rounded-lg p-3 bg-blue-50">
+                        <h3 class="font-bold text-blue-800 mb-2">📺 Video Promo Marquee</h3>
+                        <label class="block text-[11px] font-bold text-gray-600 mb-1">Promo Text</label>
+                        <div class="flex gap-2 mb-2">
+                            <input id="videoPromoTextInput" type="text" class="flex-1 px-2 py-1 border rounded" placeholder="Promo text...">
+                            <button onclick="startVoice('videoPromoTextInput','en-US')" class="bg-blue-500 text-white text-xs px-2 rounded">🎤</button>
+                            <button onclick="startVoice('videoPromoTextInput','ur-PK')" class="bg-green-500 text-white text-xs px-2 rounded">🎤</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 mb-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">Direction</label>
+                                <select id="videoPromoDir" class="w-full px-2 py-1 border rounded text-xs">
+                                    <option value="left">← Left</option>
+                                    <option value="right">→ Right</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">Speed</label>
+                                <select id="videoPromoSpeed" class="w-full px-2 py-1 border rounded text-xs">
+                                    <option value="25">Slow</option>
+                                    <option value="15" selected>Normal</option>
+                                    <option value="8">Fast</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end gap-1">
+                                <input id="videoPromoEnabled" type="checkbox" class="w-4 h-4" checked>
+                                <label for="videoPromoEnabled" class="text-[11px] font-bold text-gray-600">Enabled</label>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mb-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">Start Time (HH:MM)</label>
+                                <input id="videoPromoStart" type="time" class="w-full px-2 py-1 border rounded text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-gray-600 mb-1">End Time (HH:MM)</label>
+                                <input id="videoPromoEnd" type="time" class="w-full px-2 py-1 border rounded text-xs">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="savePromotionSettings()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-2 rounded-lg font-bold text-sm mb-4">💾 Save Promotion Settings</button>
+                </div>
+            </div>
+
+            <!-- Announcement Bar Settings -->
+            <div class="bg-white rounded-xl p-6 shadow-lg border-4 border-orange-500">
+                <h2 class="text-xl font-bold text-gray-800 mb-2">📣 Announcement Bar</h2>
+                <p class="text-xs text-gray-500 mb-3">Extra message jo header ke upar ya video ke upar floating dikhega.</p>
+                <div class="space-y-3 text-sm">
+                    <label class="block text-[11px] font-bold text-gray-600 mb-1">Announcement Text</label>
+                    <div class="flex gap-2 mb-2">
+                        <input id="announceTextInput" type="text" class="flex-1 px-2 py-1 border rounded" placeholder="Type announcement...">
+                        <button onclick="startVoice('announceTextInput','en-US')" class="bg-blue-500 text-white text-xs px-2 rounded">🎤</button>
+                        <button onclick="startVoice('announceTextInput','ur-PK')" class="bg-green-500 text-white text-xs px-2 rounded">🎤</button>
+                    </div>
+                    <div class="grid grid-cols-5 gap-2 mb-2 items-end">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-600 mb-1">Position</label>
+                            <select id="announcePosition" class="w-full px-2 py-1 border rounded text-xs">
+                                <option value="header">⬆️ Header ke upar</option>
+                                <option value="video">⬆️ Video ke upar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-600 mb-1">Duration</label>
+                            <select id="announceDuration" class="w-full px-2 py-1 border rounded text-xs">
+                                <option value="0">♾️ Manual / Hamesha</option>
+                                <option value="10">10 min</option>
+                                <option value="15">15 min</option>
+                                <option value="60">1 hour</option>
+                                <option value="120">2 hours</option>
+                                <option value="240">4 hours</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input id="announceEnabled" type="checkbox" class="w-4 h-4" />
+                            <label class="text-[11px] font-bold text-gray-600">Enabled</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input id="announceSpeak" type="checkbox" class="w-4 h-4" />
+                            <label class="text-[11px] font-bold text-gray-600">🔊 Bolkar bhi sunaye</label>
+                        </div>
+                        <button onclick="saveAnnouncementSettings()" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg font-bold text-xs">💾 Save</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SMS / Message Generator -->
+            <div class="bg-white rounded-xl p-6 shadow-lg border-4 border-purple-500">
+                <h2 class="text-xl font-bold text-gray-800 mb-2">📩 SMS / Message Generator</h2>
+                <p class="text-xs text-gray-500 mb-3">Students ko ready-made templates ke zariye WhatsApp / Email / Copy se message bhejein.</p>
+                <div class="space-y-3 text-sm">
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-600 mb-1">Template</label>
+                        <select id="smsTemplate" class="w-full px-2 py-1 border rounded text-xs" onchange="applySmsTemplate()">
+                            <option value="custom">✍️ Custom</option>
+                            <option value="absent">🚫 Absent</option>
+                            <option value="late">⏰ Late</option>
+                            <option value="fee">💰 Fee Reminder</option>
+                            <option value="congrats">🎉 Congratulations</option>
+                            <option value="general">📢 General Announcement</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-600 mb-1">Student / Group Name (optional)</label>
+                        <input id="smsName" type="text" class="w-full px-2 py-1 border rounded text-xs" placeholder="e.g. Ali, Batch G1">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-600 mb-1">Message Text</label>
+                        <div class="flex gap-2 mb-2">
+                            <textarea id="smsText" rows="4" class="flex-1 px-2 py-1 border rounded text-xs" placeholder="Type message..."></textarea>
+                            <div class="flex flex-col gap-1">
+                                <button onclick="startVoice('smsText','en-US')" class="bg-blue-500 text-white text-xs px-2 py-1 rounded">🎤 EN</button>
+                                <button onclick="startVoice('smsText','ur-PK')" class="bg-green-500 text-white text-xs px-2 py-1 rounded">🎤 UR</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                        <button onclick="shareSmsWhatsApp()" class="bg-green-500 text-white py-2 rounded-lg font-bold text-xs">📱 WhatsApp</button>
+                        <button onclick="shareSmsEmail()" class="bg-blue-500 text-white py-2 rounded-lg font-bold text-xs">📧 Email</button>
+                        <button onclick="copySmsText()" class="bg-gray-200 text-gray-800 py-2 rounded-lg font-bold text-xs">📋 Copy</button>
+                        <button onclick="setSmsAsAnnouncement()" class="bg-orange-500 text-white py-2 rounded-lg font-bold text-xs">📢 Set Announcement</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacts List (for SMS / WhatsApp) -->
+            <div class="bg-white rounded-xl p-6 shadow-lg border-4 border-indigo-500">
+                <h2 class="text-xl font-bold text-gray-800 mb-2">📇 Contacts List (Students)</h2>
+                <p class="text-xs text-gray-500 mb-3">Yahan se aap saare students ke contact numbers ki list bana sakte hain, jo SMS / WhatsApp Broadcast me paste ki ja sakti hai.</p>
+                <div class="space-y-2 text-sm">
+                    <button onclick="buildContactsList()" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded-lg font-bold text-xs mb-2">📋 Generate Contacts List</button>
+                    <textarea id="contactsListBox" rows="4" class="w-full px-2 py-2 border rounded text-xs no-scrollbar" placeholder="Contacts list yahan aayegi..." readonly></textarea>
+                    <button onclick="copyContactsList()" class="w-full bg-gray-200 text-gray-800 py-2 rounded-lg font-bold text-xs mt-1">📋 Copy Contacts</button>
+                </div>
+            </div>
+
+            <!-- Live Broadcast -->
+            <div class="bg-white rounded-xl p-6 shadow-lg border-4 border-red-500">
+                <h2 class="text-xl font-bold text-gray-800 mb-2 flex items-center gap-2">
+                    <span class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                    🔴 Live Broadcast
+                </h2>
+                <p class="text-xs text-gray-500 mb-3">Note: Broadcast sirf un students ko dikhega jinka <span class="font-bold">Viewer Group Code</span> yahan selected groups mein hoga.</p>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">Target Groups (ALL ya comma separated codes)</label>
+                        <input type="text" id="broadcastGroupsInput" placeholder="ALL, G1, G2, 1001" class="w-full px-3 py-2 border-2 rounded-lg text-xs" />
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="broadcastInput" placeholder="Type message..." class="flex-1 px-4 py-3 border-2 rounded-lg">
+                        <button onclick="startVoice('broadcastInput','en-US')" class="bg-blue-500 text-white px-3 rounded-lg">🎤</button>
+                        <button onclick="startVoice('broadcastInput','ur-PK')" class="bg-green-500 text-white px-3 rounded-lg">🎤</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="sendBroadcast()" class="flex-1 bg-red-600 text-white py-3 rounded-lg font-bold hover:bg-red-700">🔴 SEND LIVE</button>
+                        <button onclick="stopBroadcast()" class="bg-gray-600 text-white px-6 py-3 rounded-lg font-bold">⏹️ Stop</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Settings -->
+            <div class="bg-white rounded-xl p-6 shadow-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">📺 Video Box Settings</h2>
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold">Show Video Box</span>
+                        <label class="relative inline-flex cursor-pointer">
+                            <input type="checkbox" id="videoToggle" checked class="sr-only peer" onchange="toggleVideo()">
+                            <div class="w-14 h-8 bg-gray-300 rounded-full peer-checked:bg-green-500"></div>
+                            <div class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-transform peer-checked:translate-x-6"></div>
+                        </label>
+                    </div>
+                    <div>
+                        <div class="flex gap-2 mb-1">
+                            <input type="text" id="videoUrlInput" placeholder="YouTube / embed URL..." class="flex-1 px-4 py-2 border-2 rounded-lg">
+                            <button onclick="startVoice('videoUrlInput','en-US')" class="bg-blue-500 text-white px-3 rounded-lg">🎤</button>
+                        </div>
+                        <p class="text-[11px] text-gray-500">Tip: YouTube ka normal link paste karein, system usko embed bana dega. TikTok / Drive / kisi aur site ka <span class="font-semibold">embed URL</span> bhi use ho sakta hai (agar iframe allowed ho).</p>
+                    </div>
+                    <div class="border border-dashed border-gray-300 rounded-lg p-2 bg-gray-50">
+                        <p class="text-[11px] font-bold text-gray-700 mb-1">📂 Local / Gallery Video (sirf is device par)</p>
+                        <input type="file" id="videoFileInput" accept="video/*" onchange="useLocalVideo(this)" class="w-full text-[11px]">
+                        <p class="text-[10px] text-gray-500 mt-1">Is se video aapke mobile/PC ki gallery se chalegi. Dusre students ko sirf tab dikhegi jab woh bhi apne device se yehi file load karein – internet par stream nahi hogi.</p>
+                    </div>
+                    <button onclick="saveVideoSettings()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold">💾 Save Online Video</button>
+                </div>
+            </div>
+
+            <!-- Marquee Settings -->
+            <div class="bg-white rounded-xl p-6 shadow-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">📢 Marquee Strips</h2>
+                <div class="space-y-3">
+                    <div class="flex gap-2">
+                        <input type="text" id="newMarqueeText" placeholder="Marquee text..." class="flex-1 px-4 py-2 border-2 rounded-lg">
+                        <button onclick="startVoice('newMarqueeText','en-US')" class="bg-blue-500 text-white px-3 rounded-lg">🎤</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="marqueeDirection" class="px-3 py-2 border-2 rounded-lg">
+                            <option value="left">← Left</option>
+                            <option value="right">→ Right</option>
+                        </select>
+                        <select id="marqueeSpeed" class="px-3 py-2 border-2 rounded-lg">
+                            <option value="30">🐢 Slow</option>
+                            <option value="20" selected>🚶 Normal</option>
+                            <option value="10">🏃 Fast</option>
+                        </select>
+                    </div>
+                    <select id="marqueeBg" class="w-full px-3 py-2 border-2 rounded-lg">
+                        <option value="bg-blue-600">🔵 Blue</option>
+                        <option value="bg-green-600">🟢 Green</option>
+                        <option value="bg-red-600">🔴 Red</option>
+                        <option value="rainbow-bg">🌈 Rainbow</option>
+                    </select>
+                    <button onclick="addMarquee()" class="w-full bg-orange-500 text-white py-3 rounded-lg font-bold">➕ Add Marquee</button>
+                    <div id="marqueeList" class="max-h-40 overflow-y-auto space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Cloud Sync / Super Control Box -->
+            <div class="bg-white rounded-xl p-6 shadow-lg border-4 border-green-500">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">🛰️ Super Control Box (Cloud Remote)</h2>
+                <p class="text-sm text-gray-600 mb-3">Deploy ke baad bhi website control karein!</p>
+                <div class="space-y-3">
+                    <input type="text" id="cloudApiKey" placeholder="JSONBin API Key..." class="w-full px-4 py-2 border-2 rounded-lg">
+                    <input type="text" id="cloudBinId" placeholder="Bin ID (Auto)" class="w-full px-4 py-2 border-2 rounded-lg bg-gray-100" readonly>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setupCloud()" class="bg-green-600 text-white py-2 rounded-lg font-bold">🚀 Setup</button>
+                        <button onclick="uploadToCloud()" class="bg-blue-600 text-white py-2 rounded-lg font-bold">⬆️ Upload</button>
+                        <button onclick="downloadFromCloud()" class="bg-purple-600 text-white py-2 rounded-lg font-bold">⬇️ Sync</button>
+                    </div>
+                    <p id="cloudStatus" class="text-center text-sm font-bold"></p>
+                    <!-- README / Help for Super Control Box -->
+                    <details class="mt-3 text-[11px] text-gray-700 bg-gray-50 border border-dashed border-green-300 rounded-lg p-3 space-y-1">
+                        <summary class="cursor-pointer font-bold text-green-700">📘 README / Help (Super Control Box)</summary>
+                        <p><span class="font-semibold">1)</span> Pehle upar <span class="font-semibold">API Key</span> daalein (JSONBin se), phir <span class="font-semibold">🚀 Setup</span> dabayein → Bin ID auto aa jayegi.</p>
+                        <p><span class="font-semibold">2)</span> Jab bhi Admin Panel se koi setting change karein (marquee, video, broadcast, students, diploma, etc.) to woh sab <span class="font-semibold">localStorage</span> me save hota hai.</p>
+                        <p><span class="font-semibold">3)</span> Agar aap deployment (GitHub/Netlify) ke baad bhi sab control karna chahte hain to:</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5">
+                            <li>Mobile se yehi live site open karein.</li>
+                            <li>⚙️ Admin open karein, yahan se text / marquee / broadcast / video sab change karein.</li>
+                            <li><span class="font-semibold">⬆️ Upload</span> dabayein → JSONBin cloud me data chala jayega.</li>
+                            <li>Students wali live site 30 second baad <span class="font-semibold">auto sync</span> se naya data le legi.</li>
+                        </ul>
+                        <p><span class="font-semibold">4)</span> Viewer Group Code system:</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5">
+                            <li>Har student yellow strip me apna group code (jaise G1, G2, 1001) Save kare.</li>
+                            <li>Admin side Live Broadcast me <span class="font-semibold">Target Groups</span> me wahi codes likhe (ALL ya G1,G2,...).</li>
+                            <li>Sirf unhi groups ko 🔴 LIVE message nazar aayega.</li>
+                        </ul>
+                        <p><span class="font-semibold">5)</span> Important features:</p>
+                        <ul class="list-disc list-inside pl-2 space-y-0.5">
+                            <li>Language + Fonts auto change (EN/UR).</li>
+                            <li>Top tri-color marquee + Video promo marquee schedule ke sath.</li>
+                            <li>Registration card → 5 photos + signature + payment + WhatsApp/Email/JPG slip.</li>
+                            <li>Academy Dashboard → student database, fee status, CSV export.</li>
+                            <li>Diploma & ID Card Generator → live preview + JPG download.</li>
+                        </ul>
+                        <p class="italic text-[10px] text-gray-500">Tip: Agar kabhi kuch samajh na aaye, is README ko dhyan se dobara padh lein – poori website ka control yahi se samajh aa jayega.</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Change Password -->
+            <div class="bg-white rounded-xl p-6 shadow-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">🔐 Change Password</h2>
+                <div class="space-y-3">
+                    <input type="password" id="currentPassword" placeholder="Current Password" class="w-full px-4 py-2 border-2 rounded-lg">
+                    <input type="password" id="newPassword" placeholder="New Password" class="w-full px-4 py-2 border-2 rounded-lg">
+                    <button onclick="changePassword()" class="w-full bg-gray-800 text-white py-3 rounded-lg font-bold">🔑 Change</button>
+                </div>
+            </div>
+
+            <!-- Payment Numbers -->
+            <div class="bg-white rounded-xl p-6 shadow-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">💳 Payment Account Numbers</h2>
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-sm font-bold text-gray-600">JazzCash Account Name</label>
+                        <input type="text" id="jazzCashNameInput" value="Kashif Ismail" class="w-full px-4 py-2 border-2 rounded-lg mb-2">
+                        <label class="text-sm font-bold text-gray-600">JazzCash Number</label>
+                        <input type="text" id="jazzCashNumber" value="03027822058" class="w-full px-4 py-2 border-2 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="text-sm font-bold text-gray-600">Easypaisa Account Name</label>
+                        <input type="text" id="easypaisaNameInput" value="Kashif Ismail" class="w-full px-4 py-2 border-2 rounded-lg mb-2">
+                        <label class="text-sm font-bold text-gray-600">Easypaisa Number</label>
+                        <input type="text" id="easypaisaNumber" value="03027822058" class="w-full px-4 py-2 border-2 rounded-lg">
+                    </div>
+                    <button onclick="savePaymentNumbers()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold mb-4">💾 Save Numbers</button>
+                    <div class="border-t pt-4 mt-2">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">🏫 Instructor Photo Settings</h3>
+                        <p class="text-xs text-gray-500 mb-2">Contact section me jo 👤 icon hai usko apni photo se replace karne ke liye yahan se size select karein. Photo change karne ke liye niche wale card me hi tap karein.</p>
+                        <div class="flex items-center gap-2">
+                            <label class="flex items-center gap-1 text-xs">
+                                <input type="radio" name="instructorPhotoSize" value="sm" onclick="setInstructorPhotoSize('sm')">
+                                <span>Small</span>
+                            </label>
+                            <label class="flex items-center gap-1 text-xs">
+                                <input type="radio" name="instructorPhotoSize" value="md" onclick="setInstructorPhotoSize('md')" checked>
+                                <span>Medium</span>
+                            </label>
+                            <label class="flex items-center gap-1 text-xs">
+                                <input type="radio" name="instructorPhotoSize" value="lg" onclick="setInstructorPhotoSize('lg')">
+                                <span>Large</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ============ DIPLOMA GENERATOR MODAL ============ -->
+<div id="diplomaModal" class="modal fixed inset-0 bg-black/90 z-[150] hidden overflow-y-auto">
+    <div class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-6xl mx-auto max-h-[90vh] flex flex-col overflow-hidden">
+            
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white p-4 flex justify-between items-center flex-shrink-0">
+                <h2 class="text-2xl font-bold">🏆 Diploma / Certificate Generator</h2>
+                <button onclick="closeDiplomaGenerator()" class="bg-white/20 px-4 py-2 rounded-lg font-bold hover:bg-white/30">✕ Close</button>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6 p-6 overflow-y-auto flex-1">
+                
+                <!-- Form Side -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-gray-800 border-b pb-2">📝 Student Details</h3>
+                    
+                    <div>
+                        <label class="text-sm font-bold text-gray-600">Student Name <span class="text-red-500">*</span></label>
+                        <div class="flex gap-2">
+                            <input type="text" id="dipStudentName" placeholder="Enter name..." class="flex-1 px-4 py-2 border-2 rounded-lg" oninput="updateDiplomaPreview()">
+                            <button onclick="startVoice('dipStudentName','en-US')" class="bg-blue-500 text-white px-3 rounded-lg">🎤</button>
+                            <button onclick="startVoice('dipStudentName','ur-PK')" class="bg-green-500 text-white px-3 rounded-lg">🎤</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-bold text-gray-600">Father's Name</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="dipFatherName" placeholder="Enter father's name..." class="flex-1 px-4 py-2 border-2 rounded-lg" oninput="updateDiplomaPreview()">
+                            <button onclick="startVoice('dipFatherName','en-US')" class="bg-blue-500 text-white px-3 rounded-lg">🎤</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-sm font-bold text-gray-600">Course</label>
+                            <select id="dipCourse" class="w-full px-4 py-2 border-2 rounded-lg" onchange="updateDiplomaPreview()">
+                                <option value="MS Office">MS Office</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Graphic Design">Graphic Design</option>
+                                <option value="Python Programming">Python Programming</option>
+                                <option value="Computer Hardware">Computer Hardware</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-sm font-bold text-gray-600">Duration</label>
+                            <input type="text" id="dipDuration" value="3 Months" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateDiplomaPreview()">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-sm font-bold text-gray-600">Grade</label>
+                            <select id="dipGrade" class="w-full px-4 py-2 border-2 rounded-lg" onchange="updateDiplomaPreview()">
+                                <option value="A+">A+ (Excellent)</option>
+                                <option value="A">A (Very Good)</option>
+                                <option value="B+">B+ (Good)</option>
+                                <option value="B">B (Satisfactory)</option>
+                                <option value="C">C (Pass)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-sm font-bold text-gray-600">Registration No</label>
+                            <input type="text" id="dipRegNo" value="ALM-2024-001" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateDiplomaPreview()">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-sm font-bold text-gray-600">Issue Date</label>
+                            <input type="date" id="dipDate" class="w-full px-4 py-2 border-2 rounded-lg" onchange="updateDiplomaPreview()">
+                        </div>
+                        <div>
+                            <label class="text-sm font-bold text-gray-600">CNIC/B-Form</label>
+                            <input type="text" id="dipCnic" placeholder="XXXXX-XXXXXXX-X" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateDiplomaPreview()">
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="text-sm font-bold text-gray-600">Text Color</label>
+                        <input type="color" id="dipTextColor" value="#1e3a8a" class="w-full h-10 px-1 py-1 border-2 rounded-lg" onchange="updateDiplomaPreview()">
+                    </div>
+
+                    <!-- Template Selection -->
+                    <h3 class="text-lg font-bold text-gray-800 border-b pb-2 mt-6">🎨 Select Template</h3>
+                    
+                    <!-- Custom Background Upload -->
+                    <div class="bg-gray-100 p-3 rounded-lg border-2 border-dashed border-gray-400 mb-3 text-center">
+                        <p class="text-xs font-bold mb-1">Upload Custom Background (Blank Certificate)</p>
+                        <input type="file" accept="image/*" onchange="previewCustomBg(this)" class="text-xs">
+                        <p class="text-[10px] text-gray-500 mt-1">Text will appear on top of your image</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setDiplomaTemplate('gold')" class="diploma-template-btn bg-gradient-to-r from-yellow-300 to-yellow-500 p-3 rounded-lg text-center font-bold border-4 border-yellow-600">🥇 Gold</button>
+                        <button onclick="setDiplomaTemplate('blue')" class="diploma-template-btn bg-gradient-to-r from-blue-300 to-blue-500 p-3 rounded-lg text-center font-bold border-4 border-blue-600 text-white">🔵 Blue</button>
+                        <button onclick="setDiplomaTemplate('green')" class="diploma-template-btn bg-gradient-to-r from-green-300 to-green-500 p-3 rounded-lg text-center font-bold border-4 border-green-600 text-white">🟢 Green</button>
+                        <button onclick="setDiplomaTemplate('red')" class="diploma-template-btn bg-gradient-to-r from-red-300 to-red-500 p-3 rounded-lg text-center font-bold border-4 border-red-600 text-white">🔴 Red</button>
+                        <button onclick="setDiplomaTemplate('purple')" class="diploma-template-btn bg-gradient-to-r from-purple-300 to-purple-500 p-3 rounded-lg text-center font-bold border-4 border-purple-600 text-white">🟣 Purple</button>
+                        <button onclick="setDiplomaTemplate('urdu')" class="diploma-template-btn bg-gradient-to-r from-emerald-300 to-emerald-500 p-3 rounded-lg text-center font-bold border-4 border-emerald-600 urdu-text">اردو</button>
+                    </div>
+
+                    <!-- Download Button -->
+                    <button onclick="downloadDiploma()" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-4 rounded-xl font-bold text-xl hover:from-green-600 hover:to-green-700 mt-6">
+                        ⬇️ Download as JPG
+                    </button>
+                </div>
+
+                <!-- Preview Side -->
+                <div class="bg-gray-100 rounded-xl p-4">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 text-center">👁️ Live Preview</h3>
+                    <div id="diplomaPreview" class="diploma-template diploma-gold text-center">
+                        <!-- Decorative corners -->
+                        <div class="absolute top-2 left-2 text-4xl">🎓</div>
+                        <div class="absolute top-2 right-2 text-4xl">🎓</div>
+                        <div class="absolute bottom-2 left-2 text-4xl">🏆</div>
+                        <div class="absolute bottom-2 right-2 text-4xl">🏆</div>
+
+                        <!-- Top Graphic -->
+                        <div class="mb-4 flex justify-center">
+                            <img src="https://images.pexels.com/photos/7338521/pexels-photo-7338521.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Certificate" class="h-24 rounded-xl shadow-md object-cover" loading="lazy">
+                        </div>
+                        <h1 class="text-3xl font-bold text-gray-800 mb-2">CERTIFICATE</h1>
+                        <p class="text-lg text-gray-600 mb-4">OF ACHIEVEMENT</p>
+                        
+                        <p class="text-gray-600 mb-2">This is to certify that</p>
+                        <h2 id="prevName" class="text-2xl font-bold text-blue-800 border-b-2 border-blue-800 inline-block px-8 py-2 mb-2">Student Name</h2>
+                        <p class="text-gray-600 mb-1">S/O <span id="prevFather">Father Name</span></p>
+                        
+                        <p class="text-gray-600 mt-4">has successfully completed the course of</p>
+                        <h3 id="prevCourse" class="text-xl font-bold text-green-800 mt-2">Course Name</h3>
+                        <p class="text-gray-600">Duration: <span id="prevDuration">3 Months</span></p>
+                        <p class="text-gray-600">Grade: <span id="prevGrade" class="font-bold text-orange-600">A+</span></p>
+                        
+                        <!-- Feature marquee inside diploma -->
+                        <div class="mt-4 bg-amber-50 rounded-full overflow-hidden border border-amber-200">
+                            <div class="animate-marquee whitespace-nowrap inline-block text-xs py-1 px-3" style="--speed: 22s;">
+                                <span class="mx-4 font-semibold text-amber-700">Professional Computer Training • Practical Labs • Individual Attention</span>
+                                <span class="mx-4 font-semibold text-amber-700 urdu-text">پروفیشنل کمپیوٹر ٹریننگ • پریکٹیکل لیبز • انفرادی رہنمائی</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-gray-300">
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <p class="text-gray-500">Registration No:</p>
+                                    <p id="prevRegNo" class="font-bold">ALM-2024-001</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Issue Date:</p>
+                                    <p id="prevDate" class="font-bold">01-01-2024</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex justify-between items-end">
+                            <div class="text-center">
+                                <div class="border-t-2 border-gray-400 w-32 mx-auto mb-1"></div>
+                                <p class="text-sm font-bold">Instructor</p>
+                                <p class="text-xs text-gray-500">Kashif Ismail</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-4xl">🏛️</div>
+                                <p class="text-xs font-bold">AL-Mehria Computer Academy</p>
+                                <p class="text-xs text-gray-500">Makhdoompur Pahoran</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="border-t-2 border-gray-400 w-32 mx-auto mb-1"></div>
+                                <p class="text-sm font-bold">Principal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ ID CARD GENERATOR MODAL ============ -->
+<div id="idCardModal" class="modal fixed inset-0 bg-black/90 z-[150] hidden overflow-y-auto">
+    <div class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl mx-auto max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-500 to-blue-700 text-white p-4 flex justify-between items-center flex-shrink-0">
+                <h2 class="text-2xl font-bold">🪪 Student ID Card Generator</h2>
+                <button onclick="closeIdCardGenerator()" class="bg-white/20 px-4 py-2 rounded-lg font-bold">✕ Close</button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 p-6 overflow-y-auto flex-1">
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-sm font-bold">Student Photo</label>
+                        <div onclick="document.getElementById('idCardPhoto').click()" class="w-32 h-32 mx-auto bg-gray-200 rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed overflow-hidden">
+                            <img id="idCardPhotoPreview" class="hidden w-full h-full object-cover">
+                            <span id="idCardPhotoIcon" class="text-4xl">📷</span>
+                        </div>
+                        <input type="file" id="idCardPhoto" accept="image/*" onchange="previewIdCardPhoto(this)" class="hidden">
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="idCardName" placeholder="Student Name" class="flex-1 px-4 py-2 border-2 rounded-lg" oninput="updateIdCardPreview()">
+                        <button onclick="startVoice('idCardName','en-US')" class="bg-blue-500 text-white px-3 rounded-lg">🎤</button>
+                    </div>
+                    <input type="text" id="idCardFather" placeholder="Father's Name" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateIdCardPreview()">
+                    <select id="idCardCourse" class="w-full px-4 py-2 border-2 rounded-lg" onchange="updateIdCardPreview()">
+                        <option value="MS Office">MS Office</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Graphic Design">Graphic Design</option>
+                    </select>
+                    <input type="text" id="idCardRegNo" placeholder="Registration No" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateIdCardPreview()">
+                    <input type="text" id="idCardPhone" placeholder="Phone Number" class="w-full px-4 py-2 border-2 rounded-lg" oninput="updateIdCardPreview()">
+                    <button onclick="downloadIdCard()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold">⬇️ Download ID Card</button>
+                </div>
+                <div class="bg-gray-100 rounded-xl p-4">
+                    <h3 class="text-lg font-bold text-center mb-3">Preview</h3>
+                    <div id="idCardPreview" class="bg-gradient-to-br from-blue-800 to-blue-900 text-white rounded-xl p-4 max-w-xs mx-auto shadow-xl">
+                        <div class="text-center border-b border-white/30 pb-3 mb-3">
+                            <p class="font-bold text-lg">🎓 AL-Mehria Computer Academy</p>
+                            <p class="text-xs text-blue-200">Makhdoompur Pahoran</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <div id="idPhotoBox" class="w-20 h-24 bg-white rounded-lg flex items-center justify-center text-4xl text-gray-400">👤</div>
+                            <div class="flex-1 text-sm">
+                                <p class="font-bold text-lg" id="idPrevName">Student Name</p>
+                                <p class="text-blue-200">S/O: <span id="idPrevFather">Father</span></p>
+                                <p class="text-blue-200">Course: <span id="idPrevCourse">MS Office</span></p>
+                                <p class="text-blue-200">Reg: <span id="idPrevReg">ALM-001</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-white/30 text-center text-xs">
+                            <p>📞 03027822058</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+// ==================== GLOBAL VARIABLES ====================
+let currentLang = 'en';
+let adminPassword = localStorage.getItem('adminPassword') || '7890';
+let currentDiplomaTemplate = 'gold';
+let fontIndex = 0;
+let fontInterval = null;
+
+const fontsEN = [
+    'font-poppins','font-roboto','font-opensans','font-lato','font-montserrat','font-raleway',
+    'font-oswald','font-playfair','font-merriweather','font-ubuntu','font-nunito','font-quicksand',
+    'font-cairo','font-tajawal','font-almarai','font-changa','font-elmessiri','font-reem'
+];
+const fontsUR = [
+    'font-nastaliq','font-amiri','font-scheherazade','font-lateef','font-cairo','font-tajawal',
+    'font-almarai','font-changa','font-elmessiri','font-reem',
+    'font-nastaliq','font-amiri','font-scheherazade','font-lateef','font-cairo','font-tajawal',
+    'font-almarai','font-changa'
+];
+
+let data = {
+    marquees: [],
+    videoUrl: 'https://www.youtube.com/embed/ScMzIvxBSi4',
+    videoEnabled: true,
+    broadcast: '',
+    broadcastGroups: 'ALL', // comma separated group codes or ALL
+    students: [],
+    jazzCash: '03027822058',
+    easypaisa: '03027822058',
+    jazzCashName: 'Kashif Ismail',
+    easypaisaName: 'Kashif Ismail',
+    // Promotion configs
+    topPromo: {
+        text1: '🎓 AL-Mehria Computer Academy | المہریہ کمپیوٹر اکیڈمی مخدوم پور پہوڑاں | 📞 03027822058',
+        text2: '🎓 Admissions Open | داخلے جاری ہیں | MS Office • Web Development • Graphic Design',
+        direction: 'left',
+        speed: 18,
+        enabled: true,
+        start: '',
+        end: ''
+    },
+    videoPromo: {
+        text: '🎓 AL-Mehria Computer Academy - Best Computer Training in Makhdoompur! | المہریہ کمپیوٹر اکیڈمی - بہترین کمپیوٹر ٹریننگ! 🎓',
+        direction: 'left',
+        speed: 15,
+        enabled: true,
+        start: '',
+        end: ''
+    },
+    announcement: {
+        text: '',
+        position: 'header',
+        enabled: false,
+        duration: 0, // in minutes (0 = manual)
+        createdAt: null,
+        speak: false
+    }
+};
+
+// ==================== FONT AUTO CHANGE ====================
+function applyFontClass(fontClass) {
+    const body = document.body;
+    // Purane sare font-* classes hatao
+    body.classList.forEach(c => {
+        if (c.startsWith('font-')) {
+            body.classList.remove(c);
+        }
+    });
+    body.classList.add(fontClass);
+    const label = document.getElementById('currentFontName');
+    if (label) {
+        label.textContent = fontClass.replace('font-', '').toUpperCase();
+    }
+}
+
+function startFontRotation() {
+    const fonts = currentLang === 'en' ? fontsEN : fontsUR;
+    if (fontInterval) clearInterval(fontInterval);
+    fontIndex = 0;
+
+    // Pehla font turant lagao
+    applyFontClass(fonts[fontIndex]);
+
+    fontInterval = setInterval(() => {
+        fontIndex = (fontIndex + 1) % fonts.length;
+        const font = fonts[fontIndex];
+        applyFontClass(font);
+    }, 5000);
+}
+
+// ==================== LANGUAGE ====================
+function setLanguage(lang) {
+    currentLang = lang;
+    document.getElementById('btnEN').className = lang === 'en' ? 'px-4 py-1 rounded-full text-sm font-bold bg-blue-600' : 'px-4 py-1 rounded-full text-sm font-bold bg-gray-600';
+    document.getElementById('btnUR').className = lang === 'ur' ? 'px-4 py-1 rounded-full text-sm font-bold bg-green-600' : 'px-4 py-1 rounded-full text-sm font-bold bg-gray-600';
+    
+    if (lang === 'ur') {
+        document.body.classList.add('rtl');
+        document.getElementById('academyName').textContent = 'المہریہ کمپیوٹر اکیڈمی';
+        document.getElementById('academyTagline').textContent = 'ٹیکنالوجی سیکھیں، مستقبل بنائیں';
+        document.getElementById('lblName').innerHTML = '👤 طالب علم کا نام <span class="text-red-500">*</span>';
+        document.getElementById('lblFather').innerHTML = '👨 والد کا نام <span class="text-red-500">*</span>';
+        document.getElementById('lblAddress').textContent = '🏠 پتہ';
+        document.getElementById('coursesTitle').textContent = '📚 ہمارے کورسز';
+    } else {
+        document.body.classList.remove('rtl');
+        document.getElementById('academyName').textContent = 'AL-Mehria Computer Academy';
+        document.getElementById('academyTagline').textContent = 'Learn Technology, Build Future';
+        document.getElementById('lblName').innerHTML = '👤 Student Name <span class="text-red-500">*</span>';
+        document.getElementById('lblFather').innerHTML = '👨 Father\'s Name <span class="text-red-500">*</span>';
+        document.getElementById('lblAddress').textContent = '🏠 Address';
+        document.getElementById('coursesTitle').textContent = '📚 Our Courses';
+    }
+    
+    fontIndex = 0;
+    startFontRotation();
+}
+
+// ==================== PASSWORD & ADMIN ====================
+function showPasswordModal() {
+    document.getElementById('passwordModal').classList.remove('hidden');
+    document.getElementById('passwordModal').classList.add('flex');
+    document.getElementById('adminPasswordInput').focus();
+}
+
+function checkPassword() {
+    const input = document.getElementById('adminPasswordInput').value;
+    if (input === adminPassword) {
+        document.getElementById('passwordModal').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+        document.getElementById('passwordError').classList.add('hidden');
+        loadAdminData();
+    } else {
+        document.getElementById('passwordError').classList.remove('hidden');
+    }
+    document.getElementById('adminPasswordInput').value = '';
+}
+
+function closeAdminPanel() {
+    document.getElementById('adminPanel').classList.add('hidden');
+}
+
+function changePassword() {
+    const current = document.getElementById('currentPassword').value;
+    const newPass = document.getElementById('newPassword').value;
+    if (current !== adminPassword) {
+        alert('❌ Current password is wrong!');
+        return;
+    }
+    if (newPass.length < 4) {
+        alert('❌ Password must be at least 4 characters!');
+        return;
+    }
+    adminPassword = newPass;
+    localStorage.setItem('adminPassword', newPass);
+    alert('✅ Password changed successfully!');
+    document.getElementById('currentPassword').value = '';
+    document.getElementById('newPassword').value = '';
+}
+
+// ==================== VOICE INPUT ====================
+let recognition = null;
+
+function initVoice() {
+    if ('webkitSpeechRecognition' in window) {
+        recognition = new webkitSpeechRecognition();
+    } else if ('SpeechRecognition' in window) {
+        recognition = new SpeechRecognition();
+    }
+    if (!recognition) return;
+    
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    
+    recognition.onstart = () => {
+        document.getElementById('voiceIndicator').classList.remove('hidden');
+    };
+    recognition.onend = () => {
+        document.getElementById('voiceIndicator').classList.add('hidden');
+    };
+    recognition.onresult = (e) => {
+        const text = e.results[0][0].transcript;
+        if (window.currentVoiceInput) {
+            document.getElementById(window.currentVoiceInput).value = text;
+            // Trigger input event for live preview
+            document.getElementById(window.currentVoiceInput).dispatchEvent(new Event('input'));
+        }
+    };
+}
+
+function startVoice(inputId, lang) {
+    if (!recognition) {
+        alert('Voice not supported. Use Chrome browser.');
+        return;
+    }
+    window.currentVoiceInput = inputId;
+    recognition.lang = lang;
+    document.getElementById('voiceLangText').textContent = lang === 'ur-PK' ? 'اردو میں بولیں...' : 'Speak in English...';
+    try { recognition.start(); } catch(e) {}
+}
+
+// ==================== REGISTRATION FORM ====================
+function openRegForm() {
+    document.getElementById('regCardClosed').classList.add('hidden');
+    document.getElementById('regCardOpen').classList.remove('hidden');
+}
+
+function closeRegForm() {
+    document.getElementById('regCardOpen').classList.add('hidden');
+    document.getElementById('regCardClosed').classList.remove('hidden');
+}
+
+function previewImg(input, previewId, iconId) {
+    const preview = document.getElementById(previewId);
+    const icon = document.getElementById(iconId);
+    if (!(input.files && input.files[0])) return;
+
+    const file = input.files[0];
+    const MAX_KB = 60;
+
+    // Helper to set preview image
+    const setPreview = (src) => {
+        preview.src = src;
+        preview.classList.remove('hidden');
+        icon.classList.add('hidden');
+    };
+
+    // If file already small, simple preview
+    if (file.size <= MAX_KB * 1024) {
+        const reader = new FileReader();
+        reader.onload = (e) => setPreview(e.target.result);
+        reader.readAsDataURL(file);
+        return;
+    }
+
+    // Otherwise compress using canvas
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            const maxW = 800;
+            const maxH = 800;
+            let w = img.width;
+            let h = img.height;
+            const scale = Math.min(maxW / w, maxH / h, 1);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+            canvas.width = w;
+            canvas.height = h;
+            ctx.drawImage(img, 0, 0, w, h);
+
+            let quality = 0.7;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const toKB = (d) => Math.round((d.length * 3 / 4) / 1024);
+
+            while (toKB(dataUrl) > MAX_KB && quality > 0.3) {
+                quality -= 0.1;
+                dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
+
+            setPreview(dataUrl);
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+// Signature
+let signatureCanvas, signatureCtx, isDrawing = false;
+
+function initSignature() {
+    signatureCanvas = document.getElementById('signatureCanvas');
+    if (!signatureCanvas) return;
+    signatureCtx = signatureCanvas.getContext('2d');
+    signatureCtx.strokeStyle = '#000';
+    signatureCtx.lineWidth = 2;
+    
+    signatureCanvas.addEventListener('mousedown', (e) => { isDrawing = true; signatureCtx.beginPath(); signatureCtx.moveTo(e.offsetX, e.offsetY); });
+    signatureCanvas.addEventListener('mousemove', (e) => { if (isDrawing) { signatureCtx.lineTo(e.offsetX, e.offsetY); signatureCtx.stroke(); } });
+    signatureCanvas.addEventListener('mouseup', () => { isDrawing = false; });
+    signatureCanvas.addEventListener('touchstart', (e) => { e.preventDefault(); isDrawing = true; const rect = signatureCanvas.getBoundingClientRect(); signatureCtx.beginPath(); signatureCtx.moveTo(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top); });
+    signatureCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (isDrawing) { const rect = signatureCanvas.getBoundingClientRect(); signatureCtx.lineTo(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top); signatureCtx.stroke(); } });
+    signatureCanvas.addEventListener('touchend', () => { isDrawing = false; });
+}
+
+function clearSignature() {
+    if (signatureCtx) signatureCtx.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+}
+
+// Form Submit
+let lastReg = {};
+
+document.getElementById('registrationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const payment = document.querySelector('input[name="payment"]:checked');
+    lastReg = {
+        name: document.getElementById('regName').value,
+        father: document.getElementById('regFather').value,
+        phone: document.getElementById('regPhone').value,
+        fatherPhone: document.getElementById('regFatherPhone').value,
+        course: document.getElementById('regCourse').value,
+        address: document.getElementById('regAddress').value,
+        education: document.getElementById('regEducation').value,
+        payment: payment ? payment.value : 'Not selected',
+        date: new Date().toLocaleDateString('en-PK'),
+        regNo: 'ALM-' + Date.now().toString().slice(-6)
+    };
+    
+    // Save to data
+    data.students.push(lastReg);
+    saveData();
+    
+    // Show success modal
+    document.getElementById('regSlipContent').innerHTML = `
+        <div class="bg-white rounded-xl shadow-lg p-4 border-2 border-blue-200">
+            <div class="text-center border-b pb-3 mb-3">
+                <h4 class="text-xl font-bold text-blue-800">🎓 AL-Mehria Computer Academy</h4>
+                <p class="text-sm text-gray-500">Makhdoompur Pahoran | 03027822058</p>
+            </div>
+            <div class="space-y-2 text-sm">
+                <p><span class="font-bold">👤 Name:</span> ${lastReg.name}</p>
+                <p><span class="font-bold">👨 Father:</span> ${lastReg.father}</p>
+                <p><span class="font-bold">📱 Phone:</span> ${lastReg.phone}</p>
+                <p><span class="font-bold">📱 Father/WhatsApp:</span> ${lastReg.fatherPhone || ''}</p>
+                <p><span class="font-bold">📚 Course:</span> ${lastReg.course}</p>
+                <p><span class="font-bold">💰 Payment:</span> ${lastReg.payment}</p>
+                <p><span class="font-bold">📅 Date:</span> ${lastReg.date}</p>
+                <p><span class="font-bold">🔢 Reg#:</span> ${lastReg.regNo}</p>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('regSuccessModal').classList.remove('hidden');
+    document.getElementById('regSuccessModal').classList.add('flex');
+    
+    this.reset();
+    closeRegForm();
+});
+
+function closeRegModal() {
+    document.getElementById('regSuccessModal').classList.add('hidden');
+}
+
+function getRegText() {
+    return `🎓 AL-Mehria Computer Academy
+📍 Makhdoompur Pahoran | 📞 03027822058
+━━━━━━━━━━━━━━━━━━━━
+📋 REGISTRATION SLIP
+━━━━━━━━━━━━━━━━━━━━
+👤 Name: ${lastReg.name}
+👨 Father: ${lastReg.father}
+📱 Phone: ${lastReg.phone}
+📱 Father/WhatsApp: ${lastReg.fatherPhone || ''}
+📚 Course: ${lastReg.course}
+💰 Payment: ${lastReg.payment}
+📅 Date: ${lastReg.date}
+🔢 Reg#: ${lastReg.regNo}
+━━━━━━━━━━━━━━━━━━━━`;
+}
+
+function shareWhatsApp() {
+    window.open('https://wa.me/?text=' + encodeURIComponent(getRegText()), '_blank');
+}
+
+function shareEmail() {
+    window.open('mailto:?subject=Registration - AL-Mehria Academy&body=' + encodeURIComponent(getRegText()), '_blank');
+}
+
+function copyRegText() {
+    navigator.clipboard.writeText(getRegText()).then(() => alert('✅ Copied!'));
+}
+
+function downloadSlip() {
+    html2canvas(document.getElementById('regSlipContent')).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'Registration_' + lastReg.regNo + '.jpg';
+        link.href = canvas.toDataURL('image/jpeg', 0.9);
+        link.click();
+    });
+}
+
+// ==================== GROUP / VIEWER HANDLING ====================
+let viewerGroup = localStorage.getItem('viewerGroup') || 'ALL';
+
+function normaliseGroup(str) {
+    return (str || '').trim().toUpperCase();
+}
+
+function saveViewerGroup() {
+    const input = document.getElementById('viewerGroupInput');
+    const status = document.getElementById('viewerGroupStatus');
+    viewerGroup = normaliseGroup(input.value) || 'ALL';
+    localStorage.setItem('viewerGroup', viewerGroup);
+    if (viewerGroup === 'ALL') {
+        status.textContent = 'All broadcasts visible';
+    } else {
+        status.textContent = 'Only broadcasts for group: ' + viewerGroup;
+    }
+    applyBroadcastVisibility();
+}
+
+function isGroupAllowed() {
+    const target = normaliseGroup(data.broadcastGroups || 'ALL');
+    const vg = normaliseGroup(viewerGroup || 'ALL');
+    if (!data.broadcast) return false;
+    if (target === 'ALL' || !target) return true;
+    // multiple groups separated by comma
+    const arr = target.split(',').map(g => normaliseGroup(g));
+    return arr.includes(vg);
+}
+
+function applyBroadcastVisibility() {
+    const bar = document.getElementById('broadcastBar');
+    const textEl = document.getElementById('broadcastText');
+    if (data.broadcast && isGroupAllowed()) {
+        textEl.textContent = data.broadcast;
+        bar.classList.remove('hidden');
+    } else {
+        bar.classList.add('hidden');
+    }
+}
+
+// ==================== BROADCAST ====================
+function sendBroadcast() {
+    const msg = document.getElementById('broadcastInput').value;
+    if (!msg) { alert('Enter a message!'); return; }
+    data.broadcast = msg;
+    const groupsVal = document.getElementById('broadcastGroupsInput').value || 'ALL';
+    data.broadcastGroups = groupsVal.toUpperCase();
+    saveData();
+    applyBroadcastVisibility();
+    alert('🔴 Broadcast sent to groups: ' + data.broadcastGroups);
+}
+
+function stopBroadcast() {
+    data.broadcast = '';
+    data.broadcastGroups = 'ALL';
+    saveData();
+    document.getElementById('broadcastBar').classList.add('hidden');
+}
+
+// ==================== VIDEO ====================
+function toggleVideo() {
+    data.videoEnabled = document.getElementById('videoToggle').checked;
+    document.getElementById('videoSection').style.display = data.videoEnabled ? 'block' : 'none';
+    saveData();
+}
+
+function toggleCustomVideoFullscreen() {
+    const container = document.getElementById('videoMainContainer');
+    const icon = document.getElementById('videoMaxIcon');
+    const frame = document.getElementById('videoFrame');
+    const marquee = document.getElementById('attachedMarquee');
+    
+    // Toggle class for full overlay
+    container.classList.toggle('video-overlay-mode');
+    
+    if (container.classList.contains('video-overlay-mode')) {
+        icon.textContent = '✕ Close Max';
+        // Ensure iframe redraws correctly if needed
+        if(frame) frame.style.height = '100%';
+        // Force marquee to stay visible and animate
+        if(marquee) {
+            marquee.style.display = 'block';
+            marquee.style.visibility = 'visible';
+            marquee.style.opacity = '1';
+            // Re-trigger animation
+            const inner = marquee.querySelector('.animate-marquee');
+            if(inner) {
+                inner.style.animation = 'none';
+                setTimeout(() => {
+                    inner.style.animation = 'marquee 15s linear infinite';
+                }, 10);
+            }
+        }
+    } else {
+        icon.textContent = '⤢';
+        if(frame) frame.style.height = '100%';
+    }
+}
+
+function saveVideoSettings() {
+    const url = document.getElementById('videoUrlInput').value;
+    const iframe = document.getElementById('videoFrame');
+    const player = document.getElementById('videoPlayer');
+    if (!url) return;
+
+    // Always switch back to iframe mode for online video
+    if (player) {
+        player.pause();
+        player.classList.add('hidden');
+        player.removeAttribute('src');
+    }
+    if (iframe) iframe.classList.remove('hidden');
+
+    let embedUrl = url.trim();
+    // Basic YouTube watch?v= conversion
+    if (embedUrl.includes('watch?v=')) {
+        embedUrl = embedUrl.replace('watch?v=', 'embed/');
+    }
+
+    data.videoUrl = embedUrl;
+    if (iframe) iframe.src = embedUrl;
+    saveData();
+    alert('✅ Online video URL saved!');
+}
+
+// Local / gallery video loader (sirf is device par kaam karega)
+function useLocalVideo(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const iframe = document.getElementById('videoFrame');
+    const player = document.getElementById('videoPlayer');
+    const url = URL.createObjectURL(file);
+
+    if (iframe) {
+        iframe.classList.add('hidden');
+    }
+    if (player) {
+        player.classList.remove('hidden');
+        player.src = url;
+        player.play().catch(() => {});
+    }
+
+    // Local blob URL ko data me save nahi karte, kyun ke dusre devices par kaam nahi karega
+    alert('📂 Local video loaded (sirf is device par chalegi).');
+}
+
+// ==================== MARQUEE ====================
+function addMarquee() {
+    const text = document.getElementById('newMarqueeText').value;
+    if (!text) { alert('Enter text!'); return; }
+    
+    data.marquees.push({
+        id: Date.now(),
+        text: text,
+        direction: document.getElementById('marqueeDirection').value,
+        speed: document.getElementById('marqueeSpeed').value,
+        bg: document.getElementById('marqueeBg').value,
+        enabled: true
+    });
+    
+    document.getElementById('newMarqueeText').value = '';
+    saveData();
+    renderMarquees();
+    loadMarqueeList();
+    alert('✅ Marquee added!');
+}
+
+function renderMarquees() {
+    const c1 = document.getElementById('marqueeContainer1');
+    const c2 = document.getElementById('marqueeContainer2');
+    c1.innerHTML = '';
+    c2.innerHTML = '';
+    
+    data.marquees.forEach((m, i) => {
+        if (!m.enabled) return;
+        const div = document.createElement('div');
+        div.className = `${m.bg} text-white py-2 overflow-hidden`;
+        div.innerHTML = `<div class="animate-marquee whitespace-nowrap inline-block" style="--speed: ${m.speed}s; ${m.direction === 'right' ? 'animation-direction: reverse;' : ''}"><span class="mx-8 font-bold">${m.text}</span><span class="mx-8 font-bold">${m.text}</span></div>`;
+        if (i < 2) c1.appendChild(div); else c2.appendChild(div);
+    });
+}
+
+function loadMarqueeList() {
+    const list = document.getElementById('marqueeList');
+    list.innerHTML = data.marquees.map((m, i) => `
+        <div class="flex items-center gap-2 bg-gray-100 p-2 rounded ${m.enabled ? '' : 'opacity-50'}">
+            <span class="flex-1 text-sm truncate">${m.text}</span>
+            <button onclick="toggleMarquee(${i})" class="px-2 py-1 rounded text-xs ${m.enabled ? 'bg-yellow-500' : 'bg-green-500'} text-white">${m.enabled ? '⏸️' : '▶️'}</button>
+            <button onclick="deleteMarquee(${i})" class="px-2 py-1 rounded text-xs bg-red-500 text-white">🗑️</button>
+        </div>
+    `).join('');
+}
+
+function toggleMarquee(i) {
+    data.marquees[i].enabled = !data.marquees[i].enabled;
+    saveData();
+    renderMarquees();
+    loadMarqueeList();
+}
+
+function deleteMarquee(i) {
+    data.marquees.splice(i, 1);
+    saveData();
+    renderMarquees();
+    loadMarqueeList();
+}
+
+// ==================== PAYMENT NUMBERS ====================
+function savePaymentNumbers() {
+    data.jazzCash = document.getElementById('jazzCashNumber').value;
+    data.easypaisa = document.getElementById('easypaisaNumber').value;
+    data.jazzCashName = document.getElementById('jazzCashNameInput').value || 'Kashif Ismail';
+    data.easypaisaName = document.getElementById('easypaisaNameInput').value || 'Kashif Ismail';
+    document.getElementById('jazzNum').textContent = data.jazzCash;
+    document.getElementById('easyNum').textContent = data.easypaisa;
+    const jNameEl = document.getElementById('jazzName');
+    const eNameEl = document.getElementById('easyName');
+    if (jNameEl) jNameEl.textContent = data.jazzCashName;
+    if (eNameEl) eNameEl.textContent = data.easypaisaName;
+    saveData();
+    alert('✅ Payment names & numbers saved!');
+}
+
+// ==================== STUDENT DATABASE ====================
+function loadStudentTable() {
+    const tbody = document.getElementById('studentTableBody');
+    if (data.students.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-gray-500">No students yet</td></tr>';
+        return;
+    }
+    tbody.innerHTML = data.students.map((s, i) => `
+        <tr class="border-b hover:bg-gray-50">
+            <td class="p-3">
+                <input type="text" value="${s.name}" onchange="updateStudent(${i},'name',this.value)" class="font-bold text-blue-800 bg-transparent border-b border-transparent hover:border-gray-300 focus:border-blue-500 w-full">
+                <p class="text-xs text-gray-500">Std: ${s.phone} | Father/WA: ${s.fatherPhone || ''} | ${s.regNo || ''}</p>
+            </td>
+            <td class="p-3">
+                <select onchange="updateStudent(${i},'course',this.value)" class="bg-transparent">
+                    <option ${s.course === 'MS Office' ? 'selected' : ''}>MS Office</option>
+                    <option ${s.course === 'Web Development' ? 'selected' : ''}>Web Development</option>
+                    <option ${s.course === 'Graphic Design' ? 'selected' : ''}>Graphic Design</option>
+                    <option ${s.course === 'Python Programming' ? 'selected' : ''}>Python Programming</option>
+                </select>
+            </td>
+            <td class="p-3">
+                <select onchange="updateStudent(${i},'status',this.value)" class="text-sm ${s.status === 'Active' ? 'text-green-600' : s.status === 'Completed' ? 'text-blue-600' : 'text-yellow-600'}">
+                    <option value="Pending" ${s.status === 'Pending' || !s.status ? 'selected' : ''}>⏳ Pending</option>
+                    <option value="Active" ${s.status === 'Active' ? 'selected' : ''}>🟢 Active</option>
+                    <option value="Completed" ${s.status === 'Completed' ? 'selected' : ''}>✅ Completed</option>
+                </select>
+            </td>
+            <td class="p-3">
+                <button onclick="toggleFee(${i})" class="px-3 py-1 rounded text-xs font-bold ${s.feePaid ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${s.feePaid ? '✅ Paid' : '❌ Unpaid'}</button>
+            </td>
+            <td class="p-3">
+                <div class="flex gap-1">
+                    <button onclick="generateDiplomaFor(${i})" class="bg-yellow-100 text-yellow-700 p-2 rounded" title="Certificate">🏆</button>
+                    <button onclick="generateIdCardFor(${i})" class="bg-blue-100 text-blue-700 p-2 rounded" title="ID Card">🪪</button>
+                    <button onclick="whatsappStudent(${i})" class="bg-green-100 text-green-700 p-2 rounded" title="WhatsApp">📱</button>
+                    <button onclick="deleteStudent(${i})" class="bg-red-100 text-red-700 p-2 rounded" title="Delete">🗑️</button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function updateStudent(i, field, value) {
+    data.students[i][field] = value;
+    saveData();
+    loadStudentTable();
+}
+
+function toggleFee(i) {
+    data.students[i].feePaid = !data.students[i].feePaid;
+    saveData();
+    loadStudentTable();
+}
+
+function deleteStudent(i) {
+    if (confirm('Delete this student?')) {
+        data.students.splice(i, 1);
+        saveData();
+        loadStudentTable();
+    }
+}
+
+function whatsappStudent(i) {
+    const s = data.students[i];
+    const msg = `Assalam o Alaikum ${s.name},\nYour registration at AL-Mehria Computer Academy is confirmed.\nCourse: ${s.course}\nReg#: ${s.regNo}\n\nThank you!`;
+    window.open('https://wa.me/92' + s.phone.replace(/^0/, '') + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function filterStudents() {
+    const term = document.getElementById('studentSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('#studentTableBody tr');
+    rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+    });
+}
+
+function exportStudents() {
+    let csv = 'Name,Father,FatherPhone,Phone,Course,Education,Payment,Date,RegNo,Status,FeePaid\n';
+    data.students.forEach(s => {
+        csv += `"${s.name}","${s.father}","${s.fatherPhone || ''}","${s.phone}","${s.course}","${s.education}","${s.payment}","${s.date}","${s.regNo}","${s.status || 'Pending'}","${s.feePaid ? 'Yes' : 'No'}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'students.csv';
+    link.click();
+}
+
+// ==================== DIPLOMA GENERATOR ====================
+function openDiplomaGenerator() {
+    document.getElementById('diplomaModal').classList.remove('hidden');
+    document.getElementById('dipDate').valueAsDate = new Date();
+    updateDiplomaPreview();
+}
+
+function closeDiplomaGenerator() {
+    document.getElementById('diplomaModal').classList.add('hidden');
+}
+
+function setDiplomaTemplate(template) {
+    currentDiplomaTemplate = template;
+    const preview = document.getElementById('diplomaPreview');
+    preview.className = 'diploma-template diploma-' + template + ' text-center';
+    if (template === 'urdu') {
+        preview.classList.add('rtl');
+    }
+}
+
+function updateDiplomaPreview() {
+    const nameEl = document.getElementById('prevName');
+    const fatherEl = document.getElementById('prevFather');
+    const courseEl = document.getElementById('prevCourse');
+    const durationEl = document.getElementById('prevDuration');
+    const gradeEl = document.getElementById('prevGrade');
+    const regEl = document.getElementById('prevRegNo');
+    const dateEl = document.getElementById('prevDate');
+    const colorInput = document.getElementById('dipTextColor');
+
+    if (nameEl) nameEl.textContent = document.getElementById('dipStudentName').value || 'Student Name';
+    if (fatherEl) fatherEl.textContent = document.getElementById('dipFatherName').value || 'Father Name';
+    if (courseEl) courseEl.textContent = document.getElementById('dipCourse').value;
+    if (durationEl) durationEl.textContent = document.getElementById('dipDuration').value;
+    if (gradeEl) gradeEl.textContent = document.getElementById('dipGrade').value;
+    if (regEl) regEl.textContent = document.getElementById('dipRegNo').value;
+
+    const date = document.getElementById('dipDate').value;
+    if (dateEl) dateEl.textContent = date ? new Date(date).toLocaleDateString('en-PK') : 'DD-MM-YYYY';
+
+    // Apply custom text color
+    const color = colorInput ? colorInput.value : '#1e3a8a';
+    if (nameEl) nameEl.style.color = color;
+    if (courseEl) courseEl.style.color = color;
+    if (gradeEl) gradeEl.style.color = color;
+}
+
+function downloadDiploma() {
+    const name = document.getElementById('dipStudentName').value;
+    if (!name) { alert('Enter student name!'); return; }
+    
+    html2canvas(document.getElementById('diplomaPreview'), { scale: 2 }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'Diploma_' + name.replace(/\s+/g, '_') + '.jpg';
+        link.href = canvas.toDataURL('image/jpeg', 0.95);
+        link.click();
+    });
+}
+
+function generateDiplomaFor(i) {
+    const s = data.students[i];
+    document.getElementById('dipStudentName').value = s.name;
+    document.getElementById('dipFatherName').value = s.father;
+    document.getElementById('dipCourse').value = s.course;
+    document.getElementById('dipRegNo').value = s.regNo || 'ALM-' + Date.now().toString().slice(-6);
+    openDiplomaGenerator();
+}
+
+// ==================== ID CARD GENERATOR ====================
+function openIdCardGenerator() {
+    document.getElementById('idCardModal').classList.remove('hidden');
+}
+
+function closeIdCardGenerator() {
+    document.getElementById('idCardModal').classList.add('hidden');
+}
+
+function previewIdCardPhoto(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            document.getElementById('idCardPhotoPreview').src = e.target.result;
+            document.getElementById('idCardPhotoPreview').classList.remove('hidden');
+            document.getElementById('idCardPhotoIcon').classList.add('hidden');
+            document.getElementById('idPhotoBox').innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover rounded-lg">`;
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function updateIdCardPreview() {
+    document.getElementById('idPrevName').textContent = document.getElementById('idCardName').value || 'Student Name';
+    document.getElementById('idPrevFather').textContent = document.getElementById('idCardFather').value || 'Father';
+    document.getElementById('idPrevCourse').textContent = document.getElementById('idCardCourse').value;
+    document.getElementById('idPrevReg').textContent = document.getElementById('idCardRegNo').value || 'ALM-001';
+}
+
+function downloadIdCard() {
+    const name = document.getElementById('idCardName').value;
+    if (!name) { alert('Enter student name!'); return; }
+    
+    html2canvas(document.getElementById('idCardPreview'), { scale: 2 }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'IDCard_' + name.replace(/\s+/g, '_') + '.jpg';
+        link.href = canvas.toDataURL('image/jpeg', 0.95);
+        link.click();
+    });
+}
+
+// Instructor photo preview in Contact card
+function previewContactPhoto(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = document.getElementById('contactPhotoPreview');
+            const icon = document.getElementById('contactPhotoIcon');
+            img.src = e.target.result;
+            img.classList.remove('hidden');
+            icon.classList.add('hidden');
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+// Change instructor photo size (small/medium/large)
+function setInstructorPhotoSize(size) {
+    const box = document.getElementById('contactPhotoBox');
+    if (!box) return;
+    box.classList.remove('instructor-photo-sm','instructor-photo-md','instructor-photo-lg');
+    if (size === 'sm') box.classList.add('instructor-photo-sm');
+    else if (size === 'lg') box.classList.add('instructor-photo-lg');
+    else box.classList.add('instructor-photo-md');
+}
+
+function generateIdCardFor(i) {
+    const s = data.students[i];
+    document.getElementById('idCardName').value = s.name;
+    document.getElementById('idCardFather').value = s.father;
+    document.getElementById('idCardCourse').value = s.course;
+    document.getElementById('idCardRegNo').value = s.regNo || '';
+    document.getElementById('idCardPhone').value = s.phone;
+    updateIdCardPreview();
+    openIdCardGenerator();
+}
+
+function openFeeManager() {
+    alert('Fee Manager: Student table mein "Unpaid" button dabayein to "Paid" ho jayega!');
+}
+
+// ==================== VIEW MODE ====================
+function setViewMode(mode) {
+    closeAdminPanel();
+    const body = document.body;
+    if (mode === 'mobile') {
+        body.style.maxWidth = '375px';
+        body.style.margin = '0 auto';
+        body.style.boxShadow = '0 0 20px rgba(0,0,0,0.3)';
+    } else if (mode === 'tablet') {
+        body.style.maxWidth = '768px';
+        body.style.margin = '0 auto';
+        body.style.boxShadow = '0 0 20px rgba(0,0,0,0.3)';
+    } else {
+        body.style.maxWidth = '';
+        body.style.margin = '';
+        body.style.boxShadow = '';
+    }
+}
+
+// ==================== CLOUD SYNC ====================
+let cloud = { apiKey: localStorage.getItem('cloudApiKey') || '', binId: localStorage.getItem('cloudBinId') || '' };
+
+function setupCloud() {
+    const key = document.getElementById('cloudApiKey').value.trim();
+    if (!key) { setCloudStatus('❌ Enter API Key!', 'red'); return; }
+    
+    cloud.apiKey = key;
+    localStorage.setItem('cloudApiKey', key);
+    setCloudStatus('⏳ Creating...', 'blue');
+    
+    fetch('https://api.jsonbin.io/v3/b', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Master-Key': key, 'X-Bin-Name': 'ALMehriaAcademy' },
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(d => {
+        if (d.metadata?.id) {
+            cloud.binId = d.metadata.id;
+            localStorage.setItem('cloudBinId', cloud.binId);
+            document.getElementById('cloudBinId').value = cloud.binId;
+            setCloudStatus('✅ Cloud ready!', 'green');
+        } else {
+            setCloudStatus('❌ Error: ' + (d.message || 'Unknown'), 'red');
+        }
+    })
+    .catch(e => setCloudStatus('❌ ' + e.message, 'red'));
+}
+
+function uploadToCloud() {
+    if (!cloud.apiKey || !cloud.binId) { setCloudStatus('❌ Setup first!', 'red'); return; }
+    setCloudStatus('⏳ Uploading...', 'blue');
+    
+    fetch('https://api.jsonbin.io/v3/b/' + cloud.binId, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-Master-Key': cloud.apiKey },
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(d => setCloudStatus(d.metadata ? '✅ Uploaded!' : '❌ Failed', d.metadata ? 'green' : 'red'))
+    .catch(e => setCloudStatus('❌ ' + e.message, 'red'));
+}
+
+function downloadFromCloud() {
+    if (!cloud.apiKey || !cloud.binId) { setCloudStatus('❌ Setup first!', 'red'); return; }
+    setCloudStatus('⏳ Syncing...', 'blue');
+    
+    fetch('https://api.jsonbin.io/v3/b/' + cloud.binId + '/latest', { headers: { 'X-Master-Key': cloud.apiKey } })
+    .then(r => r.json())
+    .then(d => {
+        if (d.record) {
+            data = d.record;
+            localStorage.setItem('academyData', JSON.stringify(data));
+            applyData();
+            setCloudStatus('✅ Synced!', 'green');
+        } else {
+            setCloudStatus('❌ Failed', 'red');
+        }
+    })
+    .catch(e => setCloudStatus('❌ ' + e.message, 'red'));
+}
+
+function setCloudStatus(msg, color) {
+    const el = document.getElementById('cloudStatus');
+    el.textContent = msg;
+    el.className = 'text-center text-sm font-bold text-' + color + '-600';
+}
+
+// Auto sync every 30 seconds for students
+function autoSync() {
+    if (cloud.apiKey && cloud.binId && !document.getElementById('adminPanel').classList.contains('hidden') === false) {
+        fetch('https://api.jsonbin.io/v3/b/' + cloud.binId + '/latest', { headers: { 'X-Master-Key': cloud.apiKey } })
+        .then(r => r.json())
+        .then(d => {
+            if (d.record && JSON.stringify(d.record) !== JSON.stringify(data)) {
+                data = d.record;
+                applyData();
+            }
+        })
+        .catch(() => {});
+    }
+}
+
+// ==================== DATA MANAGEMENT ====================
+function saveData() {
+    localStorage.setItem('academyData', JSON.stringify(data));
+    // Auto upload to cloud if configured
+    if (cloud.apiKey && cloud.binId) {
+        fetch('https://api.jsonbin.io/v3/b/' + cloud.binId, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'X-Master-Key': cloud.apiKey },
+            body: JSON.stringify(data)
+        }).catch(() => {});
+    }
+}
+
+function loadData() {
+    const saved = localStorage.getItem('academyData');
+    if (saved) {
+        try { data = JSON.parse(saved); } catch(e) {}
+    }
+}
+
+// ==================== ANNOUNCEMENT BAR ====================
+function applyAnnouncementToUI() {
+    const barTop = document.getElementById('announcementHeaderBar');
+    const barVid = document.getElementById('announcementVideoBar');
+    const txtTop = document.getElementById('announcementHeaderText');
+    const txtVid = document.getElementById('announcementVideoText');
+    
+    if (!barTop || !barVid || !txtTop || !txtVid) return;
+
+    if (!data.announcement || !data.announcement.enabled || !data.announcement.text) {
+        barTop.classList.add('hidden');
+        barVid.classList.add('hidden');
+        return;
+    }
+
+    // Duration check: auto hide after given minutes
+    let remainingLabel = data.announcement.text;
+    if (data.announcement.duration && data.announcement.duration > 0 && data.announcement.createdAt) {
+        const created = new Date(data.announcement.createdAt).getTime();
+        const now = Date.now();
+        const diffMin = (now - created) / 60000; // ms to minutes
+        if (diffMin >= data.announcement.duration) {
+            // time over, auto disable
+            data.announcement.enabled = false;
+            saveData();
+            barTop.classList.add('hidden');
+            barVid.classList.add('hidden');
+            return;
+        }
+        // Show remaining minutes in label
+        const remaining = Math.max(0, Math.ceil(data.announcement.duration - diffMin));
+        if (remaining > 0) {
+            remainingLabel += `  ( ${remaining} min left )`;
+        }
+    }
+    
+    txtTop.textContent = remainingLabel;
+    txtVid.textContent = remainingLabel;
+
+    if (data.announcement.position === 'video') {
+        barTop.classList.add('hidden');
+        barVid.classList.remove('hidden');
+    } else {
+        barVid.classList.add('hidden');
+        barTop.classList.remove('hidden');
+    }
+}
+
+function speakAnnouncement(text) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = currentLang === 'ur' ? 'ur-PK' : 'en-US';
+        window.speechSynthesis.speak(utter);
+    } catch (e) {
+        console.warn('Speech synthesis failed', e);
+    }
+}
+
+function saveAnnouncementSettings() {
+    const txt = document.getElementById('announceTextInput').value.trim();
+    const pos = document.getElementById('announcePosition').value;
+    const en = document.getElementById('announceEnabled').checked;
+    const dur = parseInt(document.getElementById('announceDuration').value || '0', 10);
+    const spk = document.getElementById('announceSpeak').checked;
+
+    data.announcement.text = txt;
+    data.announcement.position = pos;
+    data.announcement.enabled = en;
+    data.announcement.duration = dur; // minutes (0 = manual)
+    data.announcement.createdAt = en ? new Date().toISOString() : null;
+    data.announcement.speak = spk;
+
+    saveData();
+    applyAnnouncementToUI();
+
+    // Optional: bol kar announcement sunayein (sirf save ke waqt)
+    if (en && spk && txt) {
+        speakAnnouncement(txt);
+    }
+
+    alert('✅ Announcement saved!');
+}
+
+// ==================== SMS GENERATOR ====================
+function applySmsTemplate() {
+    const tpl = document.getElementById('smsTemplate').value;
+    const name = document.getElementById('smsName').value || 'Student';
+    let txt = '';
+    if (tpl === 'absent') {
+        txt = `Dear ${name}, aaj aap ki class me attendance absent mark hui hai. Bara-e-mehrbani next class zaroor attend karein.`;
+    } else if (tpl === 'late') {
+        txt = `Dear ${name}, aaj aap late pohanche. Please agli dafa waqt par aaen taake full class miss na ho.`;
+    } else if (tpl === 'fee') {
+        txt = `Dear ${name}, aap ki fee pending hai. Bara-e-mehrbani aaj hi fee submit karein. Shukriya.`;
+    } else if (tpl === 'congrats') {
+        txt = `Mubarak ho ${name}! Aap ne apni class me bohat acha perform kiya hai. Keep it up!`;
+    } else if (tpl === 'general') {
+        txt = `Announcement for ${name}: Aaj ki class ka special update dekhne ke liye apna WhatsApp / Website check karein.`;
+    } else {
+        txt = '';
+    }
+    document.getElementById('smsText').value = txt;
+}
+
+function getFullSmsText() {
+    const name = document.getElementById('smsName').value;
+    const body = document.getElementById('smsText').value;
+    return name ? `${name}: ${body}` : body;
+}
+
+function shareSmsWhatsApp() {
+    const txt = getFullSmsText();
+    if (!txt) { alert('Message khali hai'); return; }
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+function shareSmsEmail() {
+    const txt = getFullSmsText();
+    if (!txt) { alert('Message khali hai'); return; }
+    window.open('mailto:?subject=Academy Message&body=' + encodeURIComponent(txt), '_blank');
+}
+
+function copySmsText() {
+    const txt = getFullSmsText();
+    if (!txt) { alert('Message khali hai'); return; }
+    navigator.clipboard.writeText(txt).then(() => alert('✅ Message copied!'));
+}
+
+function setSmsAsAnnouncement() {
+    const txt = getFullSmsText();
+    if (!txt) { alert('Message khali hai'); return; }
+    data.announcement.text = txt;
+    data.announcement.position = 'video';
+    data.announcement.enabled = true;
+    data.announcement.duration = 15; // default 15 min
+    data.announcement.createdAt = new Date().toISOString();
+    saveData();
+    applyAnnouncementToUI();
+    alert('📢 SMS ko Video Announcement bana diya gaya hai!');
+}
+
+// ==================== CONTACTS LIST BUILDER ====================
+function buildContactsList() {
+    if (!data.students || data.students.length === 0) {
+        document.getElementById('contactsListBox').value = 'No students yet';
+        return;
+    }
+    // Har student ka phone + father/WhatsApp number ek simple list me banao
+    const lines = [];
+    data.students.forEach((s, idx) => {
+        const stdPhone = (s.phone || '').trim();
+        const fatherPhone = (s.fatherPhone || '').trim();
+        const name = (s.name || '').trim();
+        if (stdPhone) {
+            lines.push(`${idx + 1}. ${name} - Std: ${stdPhone}`);
+        }
+        if (fatherPhone) {
+            lines.push(`   ↪ Father/WA: ${fatherPhone}`);
+        }
+    });
+    document.getElementById('contactsListBox').value = lines.join('\n');
+}
+
+function copyContactsList() {
+    const box = document.getElementById('contactsListBox');
+    if (!box || !box.value.trim()) {
+        alert('Contacts list khali hai');
+        return;
+    }
+    box.select();
+    navigator.clipboard.writeText(box.value).then(() => {
+        alert('✅ Contacts list copied!');
+    });
+}
+
+// ==================== PROMOTION APPLY ====================
+function applyPromotionSettingsToUI() {
+    // Top promo bar
+    const topBar = document.getElementById('topPromoBar');
+    const topInner = document.getElementById('topPromoInner');
+    const t1 = document.getElementById('topPromoText1');
+    const t2 = document.getElementById('topPromoText2');
+    if (topBar && topInner && t1 && t2) {
+        t1.textContent = data.topPromo.text1 || '';
+        t2.textContent = data.topPromo.text2 || '';
+        topInner.style.setProperty('--speed', (data.topPromo.speed || 18) + 's');
+        topInner.style.animationDirection = data.topPromo.direction === 'right' ? 'reverse' : 'normal';
+        topBar.style.display = data.topPromo.enabled === false ? 'none' : 'block';
+    }
+    // Video promo
+    const vWrap = document.getElementById('videoPromoWrapper');
+    const vInner = document.getElementById('videoPromoInner');
+    const vText = document.getElementById('videoPromoText');
+    if (vWrap && vInner && vText) {
+        vText.textContent = data.videoPromo.text || '';
+        vInner.style.setProperty('--speed', (data.videoPromo.speed || 15) + 's');
+        vInner.style.animationDirection = data.videoPromo.direction === 'right' ? 'reverse' : 'normal';
+        vWrap.style.display = data.videoPromo.enabled === false ? 'none' : 'block';
+    }
+}
+
+function isWithinSchedule(start, end) {
+    if (!start && !end) return true;
+    const now = new Date();
+    const cur = now.getHours() * 60 + now.getMinutes();
+    const s = start ? (parseInt(start.split(':')[0]) * 60 + parseInt(start.split(':')[1])) : 0;
+    const e = end ? (parseInt(end.split(':')[0]) * 60 + parseInt(end.split(':')[1])) : 24 * 60;
+    return cur >= s && cur <= e;
+}
+
+function checkPromoSchedule() {
+    // Top promo schedule
+    const topBar = document.getElementById('topPromoBar');
+    if (topBar) {
+        if (data.topPromo.enabled === false || !isWithinSchedule(data.topPromo.start, data.topPromo.end)) {
+            topBar.style.display = 'none';
+        } else {
+            topBar.style.display = 'block';
+        }
+    }
+    // Video promo schedule
+    const vWrap = document.getElementById('videoPromoWrapper');
+    if (vWrap) {
+        if (data.videoPromo.enabled === false || !isWithinSchedule(data.videoPromo.start, data.videoPromo.end)) {
+            vWrap.style.display = 'none';
+        } else {
+            vWrap.style.display = 'block';
+        }
+    }
+}
+
+function savePromotionSettings() {
+    // Top promo
+    data.topPromo.text1 = document.getElementById('topPromoText1Input').value || data.topPromo.text1;
+    data.topPromo.text2 = document.getElementById('topPromoText2Input').value || data.topPromo.text2;
+    data.topPromo.direction = document.getElementById('topPromoDir').value;
+    data.topPromo.speed = parseInt(document.getElementById('topPromoSpeed').value) || 18;
+    data.topPromo.enabled = document.getElementById('topPromoEnabled').checked;
+    data.topPromo.start = document.getElementById('topPromoStart').value;
+    data.topPromo.end = document.getElementById('topPromoEnd').value;
+
+    // Video promo
+    data.videoPromo.text = document.getElementById('videoPromoTextInput').value || data.videoPromo.text;
+    data.videoPromo.direction = document.getElementById('videoPromoDir').value;
+    data.videoPromo.speed = parseInt(document.getElementById('videoPromoSpeed').value) || 15;
+    data.videoPromo.enabled = document.getElementById('videoPromoEnabled').checked;
+    data.videoPromo.start = document.getElementById('videoPromoStart').value;
+    data.videoPromo.end = document.getElementById('videoPromoEnd').value;
+
+    saveData();
+    applyPromotionSettingsToUI();
+    checkPromoSchedule();
+    alert('✅ Promotion settings saved!');
+}
+
+function applyData() {
+    // Apply all data to UI
+    renderMarquees();
+    // Broadcast visibility according to viewer group
+    applyBroadcastVisibility();
+    if (data.videoUrl) {
+        document.getElementById('videoFrame').src = data.videoUrl;
+    }
+    document.getElementById('videoSection').style.display = data.videoEnabled !== false ? 'block' : 'none';
+    document.getElementById('jazzNum').textContent = data.jazzCash || '03027822058';
+    document.getElementById('easyNum').textContent = data.easypaisa || '03027822058';
+    const jNameEl = document.getElementById('jazzName');
+    const eNameEl = document.getElementById('easyName');
+    if (jNameEl) jNameEl.textContent = data.jazzCashName || 'Kashif Ismail';
+    if (eNameEl) eNameEl.textContent = data.easypaisaName || 'Kashif Ismail';
+    applyPromotionSettingsToUI();
+    applyAnnouncementToUI();
+    checkPromoSchedule();
+}
+
+function loadAdminData() {
+    document.getElementById('videoToggle').checked = data.videoEnabled !== false;
+    document.getElementById('videoUrlInput').value = data.videoUrl || '';
+    document.getElementById('jazzCashNumber').value = data.jazzCash || '03027822058';
+    document.getElementById('easypaisaNumber').value = data.easypaisa || '03027822058';
+    const jNameIn = document.getElementById('jazzCashNameInput');
+    const eNameIn = document.getElementById('easypaisaNameInput');
+    if (jNameIn) jNameIn.value = data.jazzCashName || 'Kashif Ismail';
+    if (eNameIn) eNameIn.value = data.easypaisaName || 'Kashif Ismail';
+    document.getElementById('cloudApiKey').value = cloud.apiKey;
+    document.getElementById('cloudBinId').value = cloud.binId;
+    document.getElementById('broadcastGroupsInput').value = data.broadcastGroups || 'ALL';
+
+    // Promotion inputs
+    if (data.topPromo) {
+        document.getElementById('topPromoText1Input').value = data.topPromo.text1 || '';
+        document.getElementById('topPromoText2Input').value = data.topPromo.text2 || '';
+        document.getElementById('topPromoDir').value = data.topPromo.direction || 'left';
+        document.getElementById('topPromoSpeed').value = data.topPromo.speed || 18;
+        document.getElementById('topPromoEnabled').checked = data.topPromo.enabled !== false;
+        document.getElementById('topPromoStart').value = data.topPromo.start || '';
+        document.getElementById('topPromoEnd').value = data.topPromo.end || '';
+    }
+    if (data.videoPromo) {
+        document.getElementById('videoPromoTextInput').value = data.videoPromo.text || '';
+        document.getElementById('videoPromoDir').value = data.videoPromo.direction || 'left';
+        document.getElementById('videoPromoSpeed').value = data.videoPromo.speed || 15;
+        document.getElementById('videoPromoEnabled').checked = data.videoPromo.enabled !== false;
+        document.getElementById('videoPromoStart').value = data.videoPromo.start || '';
+        document.getElementById('videoPromoEnd').value = data.videoPromo.end || '';
+    }
+
+    // Announcement inputs
+    if (data.announcement) {
+        const at = document.getElementById('announceTextInput');
+        const ap = document.getElementById('announcePosition');
+        const ae = document.getElementById('announceEnabled');
+        const aspk = document.getElementById('announceSpeak');
+        if (at) at.value = data.announcement.text || '';
+        if (ap) ap.value = data.announcement.position || 'header';
+        if (ae) ae.checked = data.announcement.enabled === true;
+        if (aspk) aspk.checked = data.announcement.speak === true;
+    }
+
+    loadMarqueeList();
+    loadStudentTable();
+}
+
+// ==================== INITIALIZE ====================
+document.addEventListener('DOMContentLoaded', function() {
+    loadData();
+    
+    // init viewer group UI
+    const vgInput = document.getElementById('viewerGroupInput');
+    const vgStatus = document.getElementById('viewerGroupStatus');
+    if (vgInput && vgStatus) {
+        vgInput.value = viewerGroup;
+        if (viewerGroup === 'ALL') {
+            vgStatus.textContent = 'All broadcasts visible';
+        } else {
+            vgStatus.textContent = 'Only broadcasts for group: ' + viewerGroup;
+        }
+    }
+
+    applyData();
+    initVoice();
+    initSignature();
+    startFontRotation();
+    
+    // Load cloud config
+    cloud.apiKey = localStorage.getItem('cloudApiKey') || '';
+    cloud.binId = localStorage.getItem('cloudBinId') || '';
+    
+    // Auto sync every 30 seconds
+    setInterval(autoSync, 30000);
+    // Promo schedule check every 60 seconds
+    setInterval(checkPromoSchedule, 60000);
+    
+    console.log('🚀 AL-Mehria Computer Academy Ready!');
+    console.log('🔐 Password: 7890');
+    console.log('🎨 Font changes every 5 seconds');
+});
+</script>
+
+</body>
+</html>
